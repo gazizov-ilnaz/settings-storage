@@ -1,9 +1,10 @@
 import React, {type ChangeEventHandler, type FC, useState} from "react";
-import {Field, Fieldset, Input} from "@chakra-ui/react";
-import CustomDialog from "@/components/CustomDialog";
+import {Button, Field, Input, InputGroup, Stack, Tabs} from "@chakra-ui/react";
 import type {IUserRegistrationFormProps} from "@/components/ProfileCard/UserRegistrationForm/types.ts";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
+import {MorphIcon} from "morphicons/react";
+import {EyeOff, Eye} from "lucide";
 
 const UserRegistrationForm: FC<IUserRegistrationFormProps> = observer((props) => {
 	const {userStore} = useStore();
@@ -11,6 +12,7 @@ const UserRegistrationForm: FC<IUserRegistrationFormProps> = observer((props) =>
 	const [email, setEmail] = useState<string | undefined>(undefined);
 	const [login, setLogin] = useState<string | undefined>(undefined);
 	const [password, setPassword] = useState<string | undefined>(undefined);
+	const [showPassword, setShowPassword] = useState(false);
 
 	const changeEmail: ChangeEventHandler<HTMLInputElement> = (e) => {
 		setEmail(e.target.value);
@@ -24,48 +26,66 @@ const UserRegistrationForm: FC<IUserRegistrationFormProps> = observer((props) =>
 		setPassword(e.target.value);
 	}
 
-	const handleSave = async () => {
+	const handleRegisterSubmit = async (e: React.SubmitEvent) => {
+		e.preventDefault();
+
 		if (!email || !login || !password) return;
 
 		await userStore.registerUser(email, login, password);
+		props.onSave();
 	}
 
 	return (
 		<>
-			<CustomDialog
-				title="Registration"
-				useDialogReturn={props.userRegistrationDialog}
-				saveButtonParms={{
-					onClick: handleSave,
-					text: "Register"
-				}}
-			>
-				<Fieldset.Root size="md" maxW="md">
-					<Fieldset.Content>
-						<Field.Root>
-							<Field.Label>Email</Field.Label>
-							<Input
-								name="Email"
-								onChange={changeEmail}
-							/>
-						</Field.Root>
-						<Field.Root>
-							<Field.Label>Login</Field.Label>
-							<Input
-								name="Login"
-								onChange={changeLogin}
-							/>
-						</Field.Root>
-						<Field.Root>
-							<Field.Label>Password</Field.Label>
+			<form onSubmit={handleRegisterSubmit}>
+				<Stack gap="4" mt="4">
+					<Field.Root required>
+						<Field.Label>Email</Field.Label>
+						<Input
+							name="Email"
+							type="email"
+							placeholder="example@email.com"
+							onChange={changeEmail}
+						/>
+					</Field.Root>
+					<Field.Root required>
+						<Field.Label>Login</Field.Label>
+						<Input
+							name="Login"
+							type="text"
+							placeholder="login"
+							onChange={changeLogin}
+						/>
+					</Field.Root>
+					<Field.Root required>
+						<Field.Label>Password</Field.Label>
+						<InputGroup
+							width="100%"
+							endElement={
+								<Button
+									variant="ghost"
+									size="sm"
+									onClick={() => setShowPassword(!showPassword)}
+									padding="0"
+								>
+									<MorphIcon icon={showPassword ? EyeOff : Eye}/>
+								</Button>
+							}
+						>
 							<Input
 								name="Password"
+								type={showPassword ? "text" : "password"}
+								placeholder="Minimum 6 characters"
 								onChange={changePassword}
 							/>
-						</Field.Root>
-					</Fieldset.Content>
-				</Fieldset.Root>
-			</CustomDialog>
+						</InputGroup>
+					</Field.Root>
+
+					<Button type="submit" colorPalette="green" width="100%" mt="2">
+						Register
+					</Button>
+				</Stack>
+			</form>
 		</>
 	);
 })

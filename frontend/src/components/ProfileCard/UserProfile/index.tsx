@@ -1,6 +1,5 @@
 import React, {type ChangeEventHandler, type FC, useState} from "react";
-import {LuRefreshCcw} from "react-icons/lu";
-import {Button, Field, Fieldset, Input} from "@chakra-ui/react";
+import {Field, Fieldset, Input} from "@chakra-ui/react";
 import CustomDialog from "@/components/CustomDialog";
 import type {IUserProfileProps} from "@/components/ProfileCard/UserProfile/types.ts";
 import {observer} from "mobx-react-lite";
@@ -40,12 +39,6 @@ const UserProfile: FC<IUserProfileProps> = observer((props) => {
 					text: "Edit"
 				}}
 			>
-				<Button
-					variant="ghost"
-					onClick={() => userStore.getCurrentUser()}
-				>
-					<LuRefreshCcw size={24}/>
-				</Button>
 				<Fieldset.Root size="lg" maxW="md">
 					<Fieldset.Content>
 						<Field.Root>

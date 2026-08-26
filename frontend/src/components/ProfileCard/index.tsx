@@ -2,33 +2,28 @@ import React, {useCallback, useEffect} from "react";
 import {Avatar, Button, Menu, Portal, useDialog} from "@chakra-ui/react";
 import UserProfile from "@/components/ProfileCard/UserProfile/index.tsx";
 import {LuLogIn, LuLogOut, LuSquarePen} from "react-icons/lu";
-import UserRegistrationForm from "@/components/ProfileCard/UserRegistrationForm";
-import UserLoginForm from "@/components/ProfileCard/UserLoginForm";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
+import LoginRegistrationDialog from "@/components/ProfileCard/LoginRegistrationDialog";
 
 const ProfileCard = observer(() => {
 	const {userStore} = useStore();
 
 	const getCurrentUser = useCallback(async () => {
 		await userStore.getCurrentUser();
-	}, []);
+	}, [userStore]);
 
 	useEffect(() => {
 		getCurrentUser();
 	}, [])
 
-	const userRegistrationDialog = useDialog();
-	const userLoginDialog = useDialog();
+	const loginRegistrationDialog = useDialog();
 	const userProfileDialog = useDialog();
 
 	return (
 		<>
-			<UserRegistrationForm
-				userRegistrationDialog={userRegistrationDialog}
-			/>
-			<UserLoginForm
-				userLoginDialog={userLoginDialog}
+			<LoginRegistrationDialog
+				loginRegistrationDialog={loginRegistrationDialog}
 			/>
 			<UserProfile
 				userProfileDialog={userProfileDialog}
@@ -37,14 +32,7 @@ const ProfileCard = observer(() => {
 				<>
 					<Button
 						variant="ghost"
-						onClick={() => userRegistrationDialog.setOpen(true)}
-					>
-						<LuLogIn size={24}/>
-						Register
-					</Button>
-					<Button
-						variant="ghost"
-						onClick={() => userLoginDialog.setOpen(true)}
+						onClick={() => loginRegistrationDialog.setOpen(true)}
 					>
 						<LuLogIn size={24}/>
 						Login

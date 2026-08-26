@@ -37,7 +37,7 @@ const request = async (url: string, method: RequestMethod, data?: any) => {
 		if (JsonObj) {
 			throw new Error(`Status: ${JsonObj.status} ${JsonObj.message}`);
 		}
-		if (!JsonObj) {
+		if (!JsonObj && !response.url.includes('/me')) {
 			throw new Error(`Status: ${response.status} ${response.statusText} ${response.url}`);
 		}
 	}

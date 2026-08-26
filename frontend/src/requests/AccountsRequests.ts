@@ -5,7 +5,7 @@ import type {Token} from "@/types/Token.ts";
 
 const ACCOUNTS_API = "api/accounts";
 
-const getCurrentUser = async (): Promise<User> => {
+const getCurrentUser = async (): Promise<User | null> => {
 	return await request(`${ACCOUNTS_API}/me`, RequestMethod.GET);
 }
 

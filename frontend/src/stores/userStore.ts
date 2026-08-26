@@ -18,10 +18,12 @@ export class UserStore {
 
 	async getCurrentUser() {
 		await this.rootStore.executeAsync(async () => {
-			const user: User = await accountsRequests.getCurrentUser();
+			const user: User | null = await accountsRequests.getCurrentUser();
 
 			runInAction(() => {
-				this.currentUser = user;
+				if (user) {
+					this.currentUser = user;
+				}
 			});
 		});
 	}
@@ -29,33 +31,21 @@ export class UserStore {
 	async updateCurrentUser(data: User) {
 		await this.rootStore.executeAsync(async () => {
 			await usersRequests.updateUser(data);
-			const user: User = await accountsRequests.getCurrentUser();
-
-			runInAction(() => {
-				this.currentUser = user;
-			});
+			await this.getCurrentUser();
 		});
 	}
 
 	async registerUser(email: string, login: string, password: string) {
 		await this.rootStore.executeAsync(async () => {
 			await accountsRequests.registerUser(email, login, password);
-			const user: User = await accountsRequests.getCurrentUser();
-
-			runInAction(() => {
-				this.currentUser = user;
-			});
+			await this.getCurrentUser();
 		});
 	}
 
 	async loginUser(login: string, password: string) {
 		await this.rootStore.executeAsync(async () => {
 			await accountsRequests.loginUser(login, password);
-			const user: User = await accountsRequests.getCurrentUser();
-
-			runInAction(() => {
-				this.currentUser = user;
-			});
+			await this.getCurrentUser();
 		});
 	}
 

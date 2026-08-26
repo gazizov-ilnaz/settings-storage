@@ -1,15 +1,17 @@
 import React, {type ChangeEventHandler, type FC, useState} from "react";
-import {Field, Fieldset, Input} from "@chakra-ui/react";
-import CustomDialog from "@/components/CustomDialog";
+import {Button, Field, Input, InputGroup, Stack} from "@chakra-ui/react";
 import type {IUserLoginFormProps} from "@/components/ProfileCard/UserLoginForm/types.ts";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
+import {MorphIcon} from "morphicons/react";
+import {Eye, EyeOff} from "lucide";
 
 const UserLoginForm: FC<IUserLoginFormProps> = observer((props) => {
 	const {userStore} = useStore();
 
 	const [login, setLogin] = useState<string | undefined>(undefined);
 	const [password, setPassword] = useState<string | undefined>(undefined);
+	const [showPassword, setShowPassword] = useState(false);
 
 	const changeLogin: ChangeEventHandler<HTMLInputElement> = (e) => {
 		setLogin(e.target.value);
@@ -19,41 +21,57 @@ const UserLoginForm: FC<IUserLoginFormProps> = observer((props) => {
 		setPassword(e.target.value);
 	}
 
-	const handleSave = async () => {
+	const handleLoginSubmit = async (e: React.SubmitEvent) => {
+		e.preventDefault();
+
 		if (!login || !password) return;
 
 		await userStore.loginUser(login, password);
+		props.onSave();
 	}
 
 	return (
 		<>
-			<CustomDialog
-				title="Login"
-				useDialogReturn={props.userLoginDialog}
-				saveButtonParms={{
-					onClick: handleSave,
-					text: "Login"
-				}}
-			>
-				<Fieldset.Root size="md" maxW="md">
-					<Fieldset.Content>
-						<Field.Root>
-							<Field.Label>Login</Field.Label>
-							<Input
-								name="Login"
-								onChange={changeLogin}
-							/>
-						</Field.Root>
-						<Field.Root>
-							<Field.Label>Password</Field.Label>
+			<form onSubmit={handleLoginSubmit}>
+				<Stack gap="4" mt="4">
+					<Field.Root required>
+						<Field.Label>Login</Field.Label>
+						<Input
+							name="Login"
+							type="text"
+							placeholder="login"
+							onChange={changeLogin}
+						/>
+					</Field.Root>
+					<Field.Root required>
+						<Field.Label>Password</Field.Label>
+						<InputGroup
+							width="100%"
+							endElement={
+								<Button
+									variant="ghost"
+									size="sm"
+									onClick={() => setShowPassword(!showPassword)}
+									padding="0"
+								>
+									<MorphIcon icon={showPassword ? EyeOff : Eye}/>
+								</Button>
+							}
+						>
 							<Input
 								name="Password"
+								type={showPassword ? "text" : "password"}
+								placeholder="••••••••"
 								onChange={changePassword}
 							/>
-						</Field.Root>
-					</Fieldset.Content>
-				</Fieldset.Root>
-			</CustomDialog>
+						</InputGroup>
+					</Field.Root>
+
+					<Button type="submit" colorPalette="blue" width="100%" mt="2">
+						Войти
+					</Button>
+				</Stack>
+			</form>
 		</>
 	);
 })
