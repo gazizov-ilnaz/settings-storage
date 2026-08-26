@@ -1,0 +1,45 @@
+  version: '4'
+
+  services:
+    postgres:
+      image: 'postgres:18'
+      container_name: 'my_docker_postgres'
+      restart: 'always'
+      environment:
+       POSTGRES_DB: 'docker_postgres'
+       POSTGRES_USER: 'docker_postgres_user'
+       POSTGRES_PASSWORD: 'gtx1080'
+      ports:
+        - "5430:5432"
+      volumes:
+        - pgdata:/var/lib/postgresql
+
+    backend:
+      build: ./backend
+      container_name: 'my_backend'
+      restart: 'always'
+      ports:
+        - "8080:8080"
+      environment:
+        SPRING_DATASOURCE_URL: 'jdbc:postgresql://postgres:5432/docker_postgres'
+        SPRING_DATASOURCE_USERNAME: 'docker_postgres_user'
+        SPRING_DATASOURCE_PASSWORD: 'gtx1080'
+
+        SPRING_JPA_SHOW_SQL: 'true'
+        SPRING_JPA_HIBERNATE_DDL_AUTO: 'update'
+        SPRING_JPA_PROPERTIES_HIBERNATE_FORMAT_SQL: 'true'
+        SPRING_JPA_DATABASE_PLATFORM: 'org.hibernate.dialect.PostgreSQLDialect'
+      depends_on:
+        - postgres
+
+    frontend:
+      build: ./frontend
+      container_name: 'my_frontend'
+      restart: 'always'
+      ports:
+        - "80:80"
+      depends_on:
+        - backend
+
+  volumes:
+    pgdata:

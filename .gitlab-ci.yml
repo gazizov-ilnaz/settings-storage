@@ -1,0 +1,37 @@
+stages:
+  - build
+
+# ==========================================
+# ЭТАПЫ СБОРКИ И ТЕСТИРОВАНИЯ JAVA (SPRING)
+# ==========================================
+build-backend:
+  stage: build
+  image: maven:3.3.4-eclipse-temurin-17
+  script:
+    - cd backend
+    - mvn clean package -DskipTests
+  artifacts:
+    paths:
+      - backend/target/*.jar
+    expire_in: 4 week
+  rules:
+    - changes:
+        - backend/**/*
+
+# ==========================================
+# ЭТАПЫ СБОРКИ И ТЕСТИРОВАНИЯ REACT (VITE)
+# ==========================================
+build-frontend:
+  stage: build
+  image: node:24.19.0
+  script:
+    - cd frontend
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 4 week
+  rules:
+    - changes:
+        - frontend/**/*

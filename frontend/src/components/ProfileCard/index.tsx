@@ -35,7 +35,7 @@ const ProfileCard = observer(() => {
 						onClick={() => loginRegistrationDialog.setOpen(true)}
 					>
 						<LuLogIn size={24}/>
-						Login
+						Login / Register
 					</Button>
 				</>
 			)}
