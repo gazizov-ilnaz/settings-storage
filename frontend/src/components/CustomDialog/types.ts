@@ -1,0 +1,18 @@
+import type {ReactNode} from "react";
+import type {UseDialogReturn} from "@chakra-ui/react";
+
+export interface ICustomDialogProps {
+	title: string;
+	useDialogReturn: UseDialogReturn;
+	onCancelButton?: ReactNode;
+	onSaveButton?: ReactNode;
+	saveButtonParms?: ISaveButtonParms;
+	children: ReactNode;
+}
+
+interface ISaveButtonParms {
+	variant?:  "solid" | "subtle" | "surface" | "outline" | "ghost" | "plain";
+	colorPalette?: string,
+	onClick: () => void;
+	text?: string;
+}

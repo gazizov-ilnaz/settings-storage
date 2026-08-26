@@ -1,0 +1,23 @@
+  version: '4'
+
+  services:
+    postgres:
+      image: 'postgres:18'
+      container_name: 'my_new_docker_postgres'
+      environment:
+       POSTGRES_DB: 'docker_postgres'
+       POSTGRES_USER: 'docker_postgres_user'
+       POSTGRES_PASSWORD: 'gtx1080'
+      ports:
+        - "5430:5432"
+
+    #       POSTGRES_HOST_AUTH_METHOD: 'trust'
+    app:
+      build: ./
+      container_name: 'my_app'
+      ports:
+        - '8080:8080'
+      environment:
+        SPRING_DATASOURCE_URL: 'jdbc:postgresql://postgres:5432/postgres'
+        SPRING_DATASOURCE_USERNAME: 'postgres'
+        SPRING_DATASOURCE_PASSWORD: 'gtx1070'
