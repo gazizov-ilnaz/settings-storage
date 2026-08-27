@@ -6,18 +6,15 @@ variables:
   BACKEND_IMAGE: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_REF_SLUG
   FRONTEND_IMAGE: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_REF_SLUG
 
-.build_template:
+build-backend-docker:
   stage: build
   image: docker:29.3.1
   services:
     - docker:29.3.1-dind
+  tags:
+    - vps-deploy
   before_script:
-
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-
-
-build-backend-docker:
-  extends: .build_template
   script:
     - cd backend
     - docker build -t $BACKEND_IMAGE .
@@ -27,7 +24,14 @@ build-backend-docker:
         - backend/**/*
 
 build-frontend-docker:
-  extends: .build_template
+  stage: build
+  image: docker:24.0.5
+  services:
+    - docker:24.0.5-dind
+  tags:
+    - vps-deploy
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
     - cd frontend
     - docker build -t $FRONTEND_IMAGE .
@@ -35,7 +39,6 @@ build-frontend-docker:
   rules:
     - changes:
         - frontend/**/*
-
 
 deploy-to-vps:
   stage: deploy
