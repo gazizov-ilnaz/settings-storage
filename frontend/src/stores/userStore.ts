@@ -50,7 +50,7 @@ export class UserStore {
 	}
 
 	async logoutUser() {
-		await deleteToken();
+		deleteToken();
 		this.currentUser = undefined;
 		this.rootStore.applicationsStore.applications = undefined;
 		this.rootStore.settingsStore.settings = undefined;
