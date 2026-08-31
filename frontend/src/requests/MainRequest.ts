@@ -7,11 +7,13 @@ const setToken = async (token: Token) => {
 	await cookieStore.set({
 		name: `${BEARER_PREFIX}`,
 		value: `${token.token}`,
-		maxAge: 2678400,
+		expires: Date.now() + 60 * 60 * 24 * 31 * 1000,
 		path: '/',
 		sameSite: 'strict',
 		domain: null,
 		partitioned: false,
+		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+		// @ts-expect-error
 		secure: false,
 	});
 }
