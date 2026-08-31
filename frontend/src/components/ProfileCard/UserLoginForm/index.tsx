@@ -68,7 +68,7 @@ const UserLoginForm: FC<IUserLoginFormProps> = observer((props) => {
 					</Field.Root>
 
 					<Button type="submit" colorPalette="blue" width="100%" mt="2">
-						Войти
+						Login
 					</Button>
 				</Stack>
 			</form>
