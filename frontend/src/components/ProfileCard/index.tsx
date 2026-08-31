@@ -64,8 +64,8 @@ const ProfileCard = observer(() => {
 										value="delete"
 										color="fg.error"
 										_hover={{bg: "bg.error", color: "fg.error"}}
-										onClick={() => {
-											userStore.logoutUser();
+										onClick={async () => {
+											await userStore.logoutUser();
 										}}
 									>
 										<LuLogOut/>

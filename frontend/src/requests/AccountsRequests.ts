@@ -11,13 +11,13 @@ const getCurrentUser = async (): Promise<User | null> => {
 
 const registerUser = async (email: string, login: string, password: string): Promise<Token> => {
 	const token: Token = await request(`${ACCOUNTS_API}/register`, RequestMethod.POST, {email, login, password});
-	setToken(token);
+	await setToken(token);
 	return token;
 }
 
 const loginUser = async (login: string, password: string): Promise<Token> => {
 	const token: Token = await request(`${ACCOUNTS_API}/login`, RequestMethod.POST, {login, password});
-	setToken(token);
+	await setToken(token);
 	return token;
 }
 

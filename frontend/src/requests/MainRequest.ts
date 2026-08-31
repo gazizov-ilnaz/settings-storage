@@ -1,22 +1,32 @@
 import {RequestMethod} from "../types/enums/RequestMethod";
 import type {Token} from "@/types/Token.ts";
 
-const setToken = (token: Token) => {
-	document.cookie = `Bearer=${token.token}; max-age=86400; path=/; secure`;
+const BEARER_PREFIX = 'Bearer';
+
+const setToken = async (token: Token) => {
+	await cookieStore.set({
+		name: `${BEARER_PREFIX}`,
+		value: `${token.token}`,
+		maxAge: 2678400,
+		path: '/',
+		sameSite: 'strict',
+		domain: null,
+		partitioned: false,
+		secure: false,
+	});
 }
 
-const getToken = () => {
-	const matches = document.cookie.match(new RegExp(
-		"(?:^|; )" + 'Bearer'.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1') + "=([^;]*)"
-	));
-	return matches ? decodeURIComponent(matches[1]) : undefined;
+const getToken = async () => {
+	const cookieItem = await cookieStore.get(BEARER_PREFIX);
+	return cookieItem?.value;
 }
 
-const deleteToken = () => {
-	document.cookie = `Bearer=''; max-age=0; path=/; secure`;
+const deleteToken = async () => {
+	await cookieStore.delete(BEARER_PREFIX);
 }
 
 const request = async (url: string, method: RequestMethod, data?: any) => {
+	const token = await getToken();
 	const response = await fetch(url, {
 		method: method,
 		mode: "same-origin",
@@ -25,7 +35,7 @@ const request = async (url: string, method: RequestMethod, data?: any) => {
 		referrerPolicy: "no-referrer",
 		headers: {
 			"Content-Type": "application/json",
-			"Authorization": `Bearer ${getToken()}`,
+			"Authorization": `Bearer ${token}`,
 		},
 		body: data ? JSON.stringify(data) : null,
 	});
