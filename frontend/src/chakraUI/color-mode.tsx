@@ -66,6 +66,7 @@ export const ColorModeButton = React.forwardRef<
 				size="sm"
 				ref={ref}
 				{...props}
+				margin="0 10px"
 				css={{
 					_icon: {
 						width: "5",

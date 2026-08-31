@@ -67,20 +67,19 @@ const ApplicationsTable: FC = observer(() => {
 			</CustomDialog>
 			{applicationsCollection && (
 				<Listbox.Root
-					minWidth="400px" maxWidth="400px"
-					minHeight="400px" maxHeight="400px"
 					variant="subtle"
 					collection={applicationsCollection}
 					onValueChange={(details) =>
 						handleSetSelectedApplication(details.items[0].application)
 					}
 				>
-					<Listbox.Content>
+					<Listbox.Content minH="400px" maxH="400px">
 						{applicationsCollection.items.map((item) => (
 							<Listbox.Item
 								item={item}
 								key={item.value}
-								minHeight="60px"
+								minH="60px"
+								maxH="60px"
 							>
 								<Listbox.ItemText>
 									{item.label.length > 30 ? `${item.label.slice(0, 30)}...` : item.label}

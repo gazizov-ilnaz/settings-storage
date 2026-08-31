@@ -1,10 +1,17 @@
 import React, {useCallback, useEffect} from "react";
-import {Avatar, Button, Menu, Portal, useDialog} from "@chakra-ui/react";
+import {Avatar, Box, Button, Menu, Portal, useDialog} from "@chakra-ui/react";
 import UserProfile from "@/components/ProfileCard/UserProfile/index.tsx";
 import {LuLogIn, LuLogOut, LuSquarePen} from "react-icons/lu";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
 import LoginRegistrationDialog from "@/components/ProfileCard/LoginRegistrationDialog";
+
+const colorPalette = ["blue", "purple", "green", "orange"];
+
+const colorOfAvatar = (name: string) => {
+	const index = name.charCodeAt(0) % colorPalette.length;
+	return colorPalette[index];
+}
 
 const ProfileCard = observer(() => {
 	const {userStore} = useStore();
@@ -43,11 +50,19 @@ const ProfileCard = observer(() => {
 				<>
 					<Menu.Root>
 						<Menu.Trigger asChild>
-							<Button variant="ghost">
-								<Avatar.Root>
-									<Avatar.Fallback name={userStore.currentUser.firstName}/>
-								</Avatar.Root>
-								{`${userStore.currentUser.firstName} ${userStore.currentUser.lastName}`}
+							<Button variant="ghost" padding="0 10px 0 0">
+								<Box bg="bg" shadow="md" borderRadius="md">
+									<Avatar.Root
+										colorPalette={colorOfAvatar(userStore.currentUser.firstName)}
+										shape="rounded"
+										size="sm"
+									>
+										<Avatar.Fallback/>
+									</Avatar.Root>
+								</Box>
+								<Box>
+									{`${userStore.currentUser.firstName} ${userStore.currentUser.lastName}`}
+								</Box>
 							</Button>
 						</Menu.Trigger>
 						<Portal>

@@ -53,6 +53,7 @@ export class UserStore {
 		deleteToken();
 		this.currentUser = undefined;
 		this.rootStore.applicationsStore.applications = undefined;
+		this.rootStore.applicationsStore.selectedApplication = undefined;
 		this.rootStore.settingsStore.settings = undefined;
 		this.rootStore.administrationStore.users = undefined;
 		this.rootStore.errorStore.clearAll();

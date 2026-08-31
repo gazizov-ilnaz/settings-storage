@@ -28,7 +28,7 @@ const ApplicationsPage: FC = observer(() => {
 		if (userStore.currentUser) {
 			getAllApplications();
 		}
-		
+
 	}, [getAllApplications, userStore.currentUser])
 
 	return (
@@ -48,7 +48,7 @@ const ApplicationsPage: FC = observer(() => {
 				/>
 			</CustomDialog>
 			<Grid templateColumns="repeat(2, 1fr)" gap="6">
-				<Box maxWidth="400px">
+				<Box flex="1">
 					<Button
 						variant="ghost"
 						onClick={getAllApplications}
@@ -62,11 +62,8 @@ const ApplicationsPage: FC = observer(() => {
 						<LuPlus size={24}/>
 					</Button>
 					<ApplicationsTable/>
-					<Code alignSelf="flex-start">
-						{JSON.stringify(applicationsStore.selectedApplication, null, 2)}
-					</Code>
 				</Box>
-				<Box flex="1" minWidth="400px">
+				<Box flex="1">
 					{applicationsStore.selectedApplication && (
 						<SettingsTable/>
 					)}

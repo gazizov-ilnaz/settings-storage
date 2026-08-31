@@ -1,6 +1,6 @@
 import {LuFolder, LuUserRoundCog} from "react-icons/lu";
 import {Provider} from "@/chakraUI/provider.tsx";
-import {Container, Tabs} from "@chakra-ui/react";
+import {Box, Container, Flex, Tabs} from "@chakra-ui/react";
 import ApplicationsPage from "@/pages/ApplicationsPage";
 import AdministrationPage from "@/pages/AdministrationPage";
 import ProfileCard from "@/components/ProfileCard";
@@ -15,7 +15,15 @@ const App = () => {
 			<Provider>
 				<Container maxW="900px" padding="0">
 					<Error/>
-					<Tabs.Root defaultValue="Applications">
+					<Tabs.Root
+						defaultValue="Applications"
+						variant="enclosed"
+						fitted
+						css={{
+							"--tabs-indicator-bg": "colors.gray.subtle",
+							"--tabs-indicator-shadow": "shadows.xs",
+						}}
+					>
 						<Tabs.List>
 							<Tabs.Trigger value="Applications">
 								<LuFolder size={18}/>
@@ -25,8 +33,13 @@ const App = () => {
 								<LuUserRoundCog size={18}/>
 								Administration
 							</Tabs.Trigger>
-							<ColorModeButton/>
-							<ProfileCard/>
+							<Tabs.Indicator />
+							<Flex width="50%" justify="flex-end">
+								<Box margin="initial">
+									<ColorModeButton/>
+									<ProfileCard/>
+								</Box>
+							</Flex>
 						</Tabs.List>
 						<Tabs.Content value="Applications">
 							<ApplicationsPage/>
