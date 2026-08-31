@@ -53,6 +53,6 @@ deploy-to-vps:
     - if [ ! -d ".git" ]; then git clone git@gitlab.com:${CI_PROJECT_PATH}.git .; else git pull origin master; fi
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker compose pull
-    - docker compose up -d --remove-orphans
+    - docker compose up --build -d --remove-orphans
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
