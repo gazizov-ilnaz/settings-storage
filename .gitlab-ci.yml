@@ -20,7 +20,8 @@ build-backend-docker:
     - docker build -t $BACKEND_IMAGE .
     - docker push $BACKEND_IMAGE
   rules:
-    - changes:
+    - if: $CI_COMMIT_BRANCH == "master"
+      changes:
         - backend/**/*
 
 build-frontend-docker:
@@ -37,7 +38,8 @@ build-frontend-docker:
     - docker build -t $FRONTEND_IMAGE .
     - docker push $FRONTEND_IMAGE
   rules:
-    - changes:
+    - if: $CI_COMMIT_BRANCH == "master"
+      changes:
         - frontend/**/*
 
 deploy-to-vps:
