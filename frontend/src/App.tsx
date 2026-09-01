@@ -1,10 +1,9 @@
 import {LuFolder, LuUserRoundCog} from "react-icons/lu";
 import {Provider} from "@/chakraUI/provider.tsx";
-import {Box, Container, Flex, Tabs} from "@chakra-ui/react";
+import {Container, Flex, Tabs} from "@chakra-ui/react";
 import ApplicationsPage from "@/pages/ApplicationsPage";
 import AdministrationPage from "@/pages/AdministrationPage";
 import ProfileCard from "@/components/ProfileCard";
-import {ColorModeButton} from "@/chakraUI/color-mode.tsx";
 import React from "react";
 import {StoreProvider} from "@/stores/provider.tsx";
 import {Error} from "@/components/Error";
@@ -35,10 +34,7 @@ const App = () => {
 							</Tabs.Trigger>
 							<Tabs.Indicator />
 							<Flex width="50%" justify="flex-end">
-								<Box margin="initial">
-									<ColorModeButton/>
-									<ProfileCard/>
-								</Box>
+								<ProfileCard/>
 							</Flex>
 						</Tabs.List>
 						<Tabs.Content value="Applications">

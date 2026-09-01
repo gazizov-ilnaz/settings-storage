@@ -2,19 +2,17 @@ import {makeAutoObservable, runInAction} from "mobx";
 import * as applicationsRequests from "@/requests/ApplicationsRequests.ts";
 import {RootStore} from "@/stores/rootStore.ts";
 import type {Application} from "@/types/Applicaton.ts";
+import {Fetcher} from "@/stores/fetcher.ts";
 
 export class ApplicationsStore {
-	rootStore: RootStore;
 	applications: Application[] | undefined = undefined;
-
 	selectedApplication: Application | undefined = undefined;
 	newApplicationName: string = '';
+	fetcher: Fetcher;
 
 	constructor(rootStore: RootStore) {
-		this.rootStore = rootStore;
-		makeAutoObservable(this, {
-			rootStore: false
-		});
+		this.fetcher = new Fetcher(rootStore);
+		makeAutoObservable(this);
 	}
 
 	selectApplication(application: Application | undefined) {
@@ -26,54 +24,65 @@ export class ApplicationsStore {
 	}
 
 	async getAllApplications() {
-		await this.rootStore.executeAsync(async () => {
-			const applications = await applicationsRequests.getAllApplications();
+		const applications = await this.fetcher.executeAsync(() => {
+			return applicationsRequests.getAllApplications();
+		});
 
-			runInAction(() => {
+		runInAction(() => {
+			if (applications) {
 				this.applications = applications;
-			});
+			}
 		});
 	}
 
 	async saveApplication() {
-		await this.rootStore.executeAsync(async () => {
-			if (this.newApplicationName) {
-				await applicationsRequests.saveApplication(this.newApplicationName);
-				await this.getAllApplications();
+		if (!this.newApplicationName) return;
 
-				runInAction(() => {
-					this.newApplicationName = '';
-				});
-			}
+		const name = this.newApplicationName;
+
+		await this.fetcher.executeAsync(() => {
+			return applicationsRequests.saveApplication(name);
+		});
+
+		await this.getAllApplications();
+
+		runInAction(() => {
+			this.newApplicationName = '';
 		});
 	}
 
 	async updateApplication() {
-		await this.rootStore.executeAsync(async () => {
-			if (this.selectedApplication) {
-				await applicationsRequests.updateApplication({
-					id: this.selectedApplication.id,
-					name: this.newApplicationName
-				});
-				await this.getAllApplications();
+		if (!this.selectedApplication) return;
 
-				runInAction(() => {
-					this.newApplicationName = '';
-				});
-			}
+		const applicationId = this.selectedApplication.id;
+
+		await this.fetcher.executeAsync(() => {
+			return applicationsRequests.updateApplication({
+				id: applicationId,
+				name: this.newApplicationName
+			});
+		});
+
+		await this.getAllApplications();
+
+		runInAction(() => {
+			this.newApplicationName = '';
 		});
 	}
 
 	async deleteApplication() {
-		await this.rootStore.executeAsync(async () => {
-			if (this.selectedApplication) {
-				await applicationsRequests.deleteApplication(this.selectedApplication.id);
-				await this.getAllApplications();
+		if (!this.selectedApplication) return;
 
-				runInAction(() => {
-					this.selectedApplication = undefined;
-				});
-			}
+		const applicationId = this.selectedApplication.id;
+
+		await this.fetcher.executeAsync(() => {
+			return applicationsRequests.deleteApplication(applicationId);
+		});
+
+		await this.getAllApplications();
+
+		runInAction(() => {
+			this.selectedApplication = undefined;
 		});
 	}
 }

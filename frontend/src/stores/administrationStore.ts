@@ -3,18 +3,16 @@ import type {User} from "@/types/User.ts";
 import * as accountsRequests from "@/requests/AccountsRequests.ts";
 import * as usersRequests from "@/requests/UsersRequests.ts";
 import {RootStore} from "@/stores/rootStore.ts";
+import {Fetcher} from "@/stores/fetcher.ts";
 
 export class AdministrationStore {
-	rootStore: RootStore;
 	users: User[] | undefined = undefined;
-
 	selectedUser: User | undefined = undefined;
+	fetcher: Fetcher;
 
 	constructor(rootStore: RootStore) {
-		this.rootStore = rootStore;
-		makeAutoObservable(this, {
-			rootStore: false
-		});
+		this.fetcher = new Fetcher(rootStore);
+		makeAutoObservable(this);
 	}
 
 	selectUser(user: User) {
@@ -22,25 +20,30 @@ export class AdministrationStore {
 	}
 
 	async getAllUsers() {
-		await this.rootStore.executeAsync(async () => {
-			const users: User[] = await usersRequests.getAllUsers();
+		const users = await this.fetcher.executeAsync(() => {
+			return usersRequests.getAllUsers();
+		});
 
-			runInAction(() => {
+		runInAction(() => {
+			if (users) {
 				this.users = users;
-			});
+			}
 		});
 	}
 
 	async deleteUser() {
-		await this.rootStore.executeAsync(async () => {
-			if (this.selectedUser) {
-				await accountsRequests.deleteUser(this.selectedUser.id);
-				await this.getAllUsers()
-			}
+		if (!this.selectedUser) return;
 
-			runInAction(() => {
-				this.selectedUser = undefined;
-			});
+		const userId = this.selectedUser.id;
+
+		await this.fetcher.executeAsync(() => {
+			return accountsRequests.deleteUser(userId);
 		});
+
+		runInAction(() => {
+			this.selectedUser = undefined;
+		});
+
+		await this.getAllUsers()
 	}
 }

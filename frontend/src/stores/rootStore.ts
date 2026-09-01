@@ -1,7 +1,6 @@
 import {UserStore} from "@/stores/userStore.ts";
 import {createContext, useContext} from "react";
-import {ErrorStore} from "@/stores/ErrorStore.ts";
-import {runInAction} from "mobx";
+import {ErrorStore} from "@/stores/errorStore.ts";
 import {AdministrationStore} from "@/stores/administrationStore.ts";
 import {ApplicationsStore} from "@/stores/applicationsStore.ts";
 import {SettingsStore} from "@/stores/settingsStore.ts";
@@ -22,22 +21,7 @@ export class RootStore {
 		this.settingsStore = new SettingsStore(this);
 		this.userStore = new UserStore(this);
 		this.administrationStore = new AdministrationStore(this);
-		this.errorStore = new ErrorStore(this);
-	}
-
-	async executeAsync<T>(fn: () => Promise<T>): Promise<T | null> {
-		try {
-			return await fn();
-		} catch (error: any) {
-			runInAction(() => {
-				this.errorStore.setError(error.message, error.code);
-			});
-			return null;
-		} finally {
-			runInAction(() => {
-
-			});
-		}
+		this.errorStore = new ErrorStore();
 	}
 }
 

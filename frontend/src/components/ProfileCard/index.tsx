@@ -5,6 +5,7 @@ import {LuLogIn, LuLogOut, LuSquarePen} from "react-icons/lu";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
 import LoginRegistrationDialog from "@/components/ProfileCard/LoginRegistrationDialog";
+import {ColorModeButton} from "@/chakraUI/color-mode.tsx";
 
 const colorPalette = ["blue", "purple", "green", "orange"];
 
@@ -21,8 +22,10 @@ const ProfileCard = observer(() => {
 	}, [userStore]);
 
 	useEffect(() => {
-		getCurrentUser();
-	}, [])
+		if (!userStore.fetcher.isLoading) {
+			getCurrentUser();
+		}
+	}, []);
 
 	const loginRegistrationDialog = useDialog();
 	const userProfileDialog = useDialog();
@@ -35,6 +38,7 @@ const ProfileCard = observer(() => {
 			<UserProfile
 				userProfileDialog={userProfileDialog}
 			/>
+			<ColorModeButton/>
 			{!userStore.currentUser && (
 				<>
 					<Button

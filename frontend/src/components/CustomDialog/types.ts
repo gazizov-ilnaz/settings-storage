@@ -8,6 +8,7 @@ export interface ICustomDialogProps {
 	onSaveButton?: ReactNode;
 	saveButtonParms?: ISaveButtonParms;
 	children: ReactNode;
+	noFooter?: boolean;
 }
 
 interface ISaveButtonParms {

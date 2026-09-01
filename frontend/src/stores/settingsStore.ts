@@ -2,15 +2,18 @@ import {makeAutoObservable, runInAction} from "mobx";
 import * as settingsRequests from "@/requests/SettingsRequests.ts";
 import {RootStore} from "@/stores/rootStore.ts";
 import type {Setting} from "@/types/Setting.ts";
+import {Fetcher} from "@/stores/fetcher.ts";
 
 export class SettingsStore {
 	rootStore: RootStore;
 	settings: Setting[] | undefined = undefined;
-
 	selectedSetting: Setting | undefined = undefined;
+	fetcher: Fetcher;
 
 	constructor(rootStore: RootStore) {
 		this.rootStore = rootStore;
+		this.fetcher = new Fetcher(rootStore);
+
 		makeAutoObservable(this, {
 			rootStore: false
 		});
@@ -25,57 +28,71 @@ export class SettingsStore {
 	}
 
 	async getAllSettings() {
-		await this.rootStore.executeAsync(async () => {
-			if (this.selectedApplication) {
-				const settings = await settingsRequests.getAllSettings(this.selectedApplication.id);
+		if (!this.selectedApplication) return;
 
-				runInAction(() => {
-					this.settings = settings;
-				});
+		const applicationId = this.selectedApplication.id;
+
+		const settings = await this.fetcher.executeAsync(() => {
+			return settingsRequests.getAllSettings(applicationId);
+		});
+
+		runInAction(() => {
+			if (settings) {
+				this.settings = settings;
 			}
 		});
 	}
 
 	async createSetting() {
-		await this.rootStore.executeAsync(async () => {
-			if (this.selectedApplication && this.selectedSetting) {
-				await settingsRequests.createSetting(
-					this.selectedApplication.id,
-					this.selectedSetting.name,
-					this.selectedSetting.value,
-				);
-				await this.getAllSettings();
+		if (!this.selectedApplication || !this.selectedSetting) return;
 
-				runInAction(() => {
-					this.selectedSetting = undefined;
-				});
-			}
+		const applicationId = this.selectedApplication.id;
+		const setting = this.selectedSetting;
+
+		await this.fetcher.executeAsync(() => {
+			return settingsRequests.createSetting(
+				applicationId,
+				setting.name,
+				setting.value,
+			);
+		});
+
+		await this.getAllSettings();
+
+		runInAction(() => {
+			this.selectedSetting = undefined;
 		});
 	}
 
 	async updateSetting() {
-		await this.rootStore.executeAsync(async () => {
-			if (this.selectedApplication && this.selectedSetting) {
-				await settingsRequests.updateSetting(this.selectedSetting);
-				await this.getAllSettings();
+		if (!this.selectedApplication || !this.selectedSetting) return;
 
-				runInAction(() => {
-					this.selectedSetting = undefined;
-				});
-			}
+		const setting = this.selectedSetting;
+
+		await this.fetcher.executeAsync(() => {
+			return settingsRequests.updateSetting(setting);
+		});
+
+		await this.getAllSettings();
+
+		runInAction(() => {
+			this.selectedSetting = undefined;
 		});
 	}
 
 	async deleteSetting() {
-		await this.rootStore.executeAsync(async () => {
-			if (this.selectedApplication && this.selectedSetting) {
-				await settingsRequests.deleteSetting(this.selectedSetting.id);
-				await this.getAllSettings();
+		if (!this.selectedApplication || !this.selectedSetting) return;
 
-				runInAction(() => {
-					this.selectedSetting = undefined;
-				});
-			}
+		const settingId = this.selectedSetting.id;
+
+		await this.fetcher.executeAsync(() => {
+			return settingsRequests.deleteSetting(settingId);
+		});
+
+		await this.getAllSettings();
+
+		runInAction(() => {
+			this.selectedSetting = undefined;
 		});
 	}
 }

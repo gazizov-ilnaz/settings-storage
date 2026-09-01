@@ -11,6 +11,7 @@ const CustomDialog: FC<ICustomDialogProps> = observer((props) => {
 		onSaveButton,
 		saveButtonParms,
 		children,
+		noFooter,
 	} = props;
 
 	const handleClick = () => {
@@ -38,26 +39,28 @@ const CustomDialog: FC<ICustomDialogProps> = observer((props) => {
 						<Dialog.Body>
 							{children}
 						</Dialog.Body>
-						<Dialog.Footer>
-							{onCancelButton ?
-								onCancelButton
-								:
-								<Dialog.ActionTrigger asChild>
-									<Button variant="outline">Cancel</Button>
-								</Dialog.ActionTrigger>
-							}
-							{onSaveButton ?
-								onSaveButton
-								:
-								<Button
-									variant={saveButtonParms?.variant ? saveButtonParms?.variant :  "solid"}
-									colorPalette={saveButtonParms?.colorPalette ? saveButtonParms?.colorPalette : "blue"}
-									onClick={handleClick}
-								>
-									{saveButtonParms?.text ? saveButtonParms.text : "Save"}
-								</Button>
-							}
-						</Dialog.Footer>
+						{!noFooter && (
+							<Dialog.Footer>
+								{onCancelButton ?
+									onCancelButton
+									:
+									<Dialog.ActionTrigger asChild>
+										<Button variant="outline">Cancel</Button>
+									</Dialog.ActionTrigger>
+								}
+								{onSaveButton ?
+									onSaveButton
+									:
+									<Button
+										variant={saveButtonParms?.variant ? saveButtonParms?.variant : "solid"}
+										colorPalette={saveButtonParms?.colorPalette ? saveButtonParms?.colorPalette : "blue"}
+										onClick={handleClick}
+									>
+										{saveButtonParms?.text ? saveButtonParms.text : "Save"}
+									</Button>
+								}
+							</Dialog.Footer>
+						)}
 					</Dialog.Content>
 				</Dialog.Positioner>
 			</Portal>

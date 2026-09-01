@@ -64,6 +64,7 @@ export const ColorModeButton = React.forwardRef<
 				variant="ghost"
 				aria-label="Toggle color mode"
 				size="sm"
+				h="40px"
 				ref={ref}
 				{...props}
 				margin="0 10px"

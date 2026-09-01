@@ -1,17 +1,32 @@
-import React, {type ChangeEventHandler, type FC, useCallback} from 'react';
+import React, {type ChangeEventHandler, type FC, useCallback, useEffect} from 'react';
 import type {Application} from "@/types/Applicaton.ts";
-import {createListCollection, Input, Listbox, useDialog} from "@chakra-ui/react";
+import {Box, Button, createListCollection, Input, Listbox, useDialog} from "@chakra-ui/react";
 import MenuButton from "@/components/MenuButton";
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
+import {LuPlus, LuRefreshCcw} from "react-icons/lu";
 
 const ApplicationsTable: FC = observer(() => {
-	const {applicationsStore} = useStore();
+	const {userStore, applicationsStore} = useStore();
 
+	const dialogCreate = useDialog();
 	const dialogEdit = useDialog();
 	const dialogDelete = useDialog();
 
+	const getAllApplications = useCallback(async () => {
+		await applicationsStore.getAllApplications();
+	}, [applicationsStore]);
+
+	useEffect(() => {
+		if (userStore.currentUser && !applicationsStore.fetcher.isLoading) {
+			getAllApplications();
+		}
+	}, [userStore.currentUser]);
+
+	const createApplication = useCallback(async () => {
+		await applicationsStore.saveApplication();
+	}, [applicationsStore]);
 
 	const editApplication = useCallback(async () => {
 		await applicationsStore.updateApplication();
@@ -41,6 +56,20 @@ const ApplicationsTable: FC = observer(() => {
 	return (
 		<>
 			<CustomDialog
+				title="Create application"
+				useDialogReturn={dialogCreate}
+				saveButtonParms={{
+					onClick: createApplication,
+					text: "Create",
+				}}
+			>
+				<Input
+					name="ApplicationName"
+					placeholder="Application name"
+					onChange={changeApplicationName}
+				/>
+			</CustomDialog>
+			<CustomDialog
 				title="Edit application"
 				useDialogReturn={dialogEdit}
 				saveButtonParms={{
@@ -65,6 +94,18 @@ const ApplicationsTable: FC = observer(() => {
 			>
 				{`Delete ${applicationsStore.selectedApplication?.name}?`}
 			</CustomDialog>
+			<Button
+				variant="ghost"
+				onClick={getAllApplications}
+			>
+				<LuRefreshCcw size={24}/>
+			</Button>
+			<Button
+				variant="ghost"
+				onClick={() => dialogCreate.setOpen(true)}
+			>
+				<LuPlus size={24}/>
+			</Button>
 			{applicationsCollection && (
 				<Listbox.Root
 					variant="subtle"

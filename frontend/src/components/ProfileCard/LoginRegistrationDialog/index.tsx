@@ -12,35 +12,30 @@ const LoginRegistrationDialog: FC<ILoginRegistrationDialog> = observer((props) =
 			<CustomDialog
 				title=""
 				useDialogReturn={props.loginRegistrationDialog}
-				onCancelButton={<></>}
-				onSaveButton={<></>}
+				noFooter
 			>
-				<Tabs.Root defaultValue="login" variant="enclosed" width="100%">
-					<Tabs.List width="100%" display="flex">
-						<Tabs.Trigger
-							value="login"
-							flex="1"
-							justifyContent="center"
-						>
+				<Tabs.Root
+					defaultValue="login"
+					variant="enclosed"
+					fitted
+				>
+					<Tabs.List>
+						<Tabs.Trigger value="login">
 							Login
 						</Tabs.Trigger>
-						<Tabs.Trigger
-							value="register"
-							flex="1"
-							justifyContent="center"
-						>
+						<Tabs.Trigger value="register">
 							Register
 						</Tabs.Trigger>
 					</Tabs.List>
 
 					<Tabs.Content value="login">
 						<UserLoginForm
-							onSave={()=> props.loginRegistrationDialog.setOpen(false)}
+							onSave={() => props.loginRegistrationDialog.setOpen(false)}
 						/>
 					</Tabs.Content>
 					<Tabs.Content value="register">
 						<UserRegistrationForm
-							onSave={()=> props.loginRegistrationDialog.setOpen(false)}
+							onSave={() => props.loginRegistrationDialog.setOpen(false)}
 						/>
 					</Tabs.Content>
 				</Tabs.Root>

@@ -1,5 +1,4 @@
 import {makeAutoObservable} from 'mobx';
-import {RootStore} from "@/stores/rootStore.ts";
 
 export type AlertStatusType = "error" | "warning" | "info" | "success";
 
@@ -11,14 +10,10 @@ export interface IError {
 }
 
 export class ErrorStore  {
-	rootStore: RootStore;
 	errors: IError[] | undefined = undefined;
 
-	constructor(rootStore: RootStore) {
-		this.rootStore = rootStore;
-		makeAutoObservable(this, {
-			rootStore: false
-		});
+	constructor() {
+		makeAutoObservable(this);
 	}
 
 	setError(message: string, code?: string, status: AlertStatusType = "error") {

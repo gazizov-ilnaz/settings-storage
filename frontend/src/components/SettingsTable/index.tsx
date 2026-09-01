@@ -18,6 +18,12 @@ const SettingsTable: FC = observer(() => {
 		await settingsStore.getAllSettings()
 	}, [settingsStore]);
 
+	useEffect(() => {
+		if (applicationsStore.selectedApplication && !applicationsStore.fetcher.isLoading) {
+			getAllSettings();
+		}
+	}, [applicationsStore.selectedApplication]);
+
 	const openCreateSettingDialog = useCallback(async () => {
 		dialogCreate.setOpen(true);
 		settingsStore.selectSetting({} as Setting);
@@ -53,13 +59,6 @@ const SettingsTable: FC = observer(() => {
 			});
 		}
 	}
-
-	useEffect(() => {
-		if (applicationsStore.selectedApplication) {
-			getAllSettings();
-		}
-
-	}, [getAllSettings, applicationsStore.selectedApplication])
 
 	return (
 		<>

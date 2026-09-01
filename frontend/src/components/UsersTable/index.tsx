@@ -1,4 +1,4 @@
-import React, {type FC, useCallback} from "react";
+import React, {type FC, useCallback, useEffect} from "react";
 import MenuButton from "@/components/MenuButton";
 import {Button, Table, useDialog} from "@chakra-ui/react";
 import {LuRefreshCcw} from "react-icons/lu";
@@ -8,9 +8,20 @@ import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
 
 const UsersTable: FC = observer(() => {
-	const {administrationStore} = useStore();
+	const {userStore, administrationStore} = useStore();
 
 	const dialogDelete = useDialog();
+
+	const getAllUsers = useCallback(async () => {
+		await administrationStore.getAllUsers();
+	}, [administrationStore]);
+
+	useEffect(() => {
+		if (userStore.currentUser && !administrationStore.fetcher.isLoading) {
+			getAllUsers();
+		}
+
+	}, [userStore.currentUser]);
 
 	const onItemMenuClick = (user: User) => {
 		administrationStore.selectUser(user);
@@ -36,7 +47,7 @@ const UsersTable: FC = observer(() => {
 			</CustomDialog>
 			<Button
 				variant="ghost"
-				onClick={() => administrationStore.getAllUsers()}
+				onClick={getAllUsers}
 			>
 				<LuRefreshCcw size={24}/>
 			</Button>
