@@ -1,6 +1,6 @@
 package com.gik.settingsstorage.service.user;
 
-import com.gik.settingsstorage.entities.User;
+import com.gik.settingsstorage.entity.User;
 
 import java.util.List;
 

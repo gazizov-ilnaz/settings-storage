@@ -1,4 +1,4 @@
-package com.gik.settingsstorage.entities;
+package com.gik.settingsstorage.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;

@@ -1,8 +1,8 @@
 package com.gik.settingsstorage.service.setting;
 
-import com.gik.settingsstorage.controllers.RequestClasses.SaveSettingBody;
-import com.gik.settingsstorage.controllers.RequestClasses.UpdateSettingBody;
-import com.gik.settingsstorage.entities.Setting;
+import com.gik.settingsstorage.controller.dto.SettingSaveDto;
+import com.gik.settingsstorage.controller.dto.SettingUpdateDto;
+import com.gik.settingsstorage.entity.Setting;
 
 import java.util.List;
 
@@ -11,9 +11,9 @@ public interface SettingService {
 
     Setting getSetting(int id);
 
-    void saveSetting(SaveSettingBody setting);
+    void saveSetting(SettingSaveDto setting);
 
-    void updateSetting(UpdateSettingBody setting);
+    void updateSetting(SettingUpdateDto setting);
 
     void deleteSetting(int id);
 }

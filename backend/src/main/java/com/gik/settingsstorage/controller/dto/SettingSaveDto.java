@@ -1,11 +1,11 @@
-package com.gik.settingsstorage.controllers.RequestClasses;
+package com.gik.settingsstorage.controller.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class SaveSettingBody {
+public class SettingSaveDto {
     private int applicationId;
     private String name;
     private String value;

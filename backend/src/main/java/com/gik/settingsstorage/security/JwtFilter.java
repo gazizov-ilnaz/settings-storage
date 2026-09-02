@@ -1,7 +1,7 @@
 package com.gik.settingsstorage.security;
 
 
-import com.gik.settingsstorage.entities.Account;
+import com.gik.settingsstorage.entity.Account;
 import com.gik.settingsstorage.service.account.AccountService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

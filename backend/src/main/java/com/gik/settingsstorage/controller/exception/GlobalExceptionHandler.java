@@ -1,4 +1,4 @@
-package com.gik.settingsstorage.controllers.exception;
+package com.gik.settingsstorage.controller.exception;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;

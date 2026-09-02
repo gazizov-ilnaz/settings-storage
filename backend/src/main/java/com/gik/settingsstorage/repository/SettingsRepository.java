@@ -1,6 +1,6 @@
 package com.gik.settingsstorage.repository;
 
-import com.gik.settingsstorage.entities.Setting;
+import com.gik.settingsstorage.entity.Setting;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,4 +1,4 @@
-package com.gik.settingsstorage.controllers.RequestClasses;
+package com.gik.settingsstorage.controller.dto;
 
 import com.gik.settingsstorage.enums.UserRole;
 import lombok.AllArgsConstructor;
@@ -6,7 +6,7 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class UserDTO {
+public class UserDto {
     private int id;
     private String login;
     private String email;

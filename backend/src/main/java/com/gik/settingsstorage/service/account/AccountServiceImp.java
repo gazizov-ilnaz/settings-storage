@@ -1,7 +1,7 @@
 package com.gik.settingsstorage.service.account;
 
-import com.gik.settingsstorage.entities.Account;
-import com.gik.settingsstorage.entities.User;
+import com.gik.settingsstorage.entity.Account;
+import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.enums.UserRole;
 import com.gik.settingsstorage.repository.AccountRepository;
 import com.gik.settingsstorage.service.user.UserService;
@@ -101,7 +101,7 @@ public class AccountServiceImp implements AccountService {
             userService.deleteUser(id);
             accountRepository.deleteById(id);
         } else {
-            throw new Exception("Only users with role=ADMIN have the right to delete users");
+            throw new Exception("Only users with the ADMIN role have the right to delete users");
         }
     }
 

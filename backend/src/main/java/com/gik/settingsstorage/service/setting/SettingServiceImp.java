@@ -1,10 +1,9 @@
 package com.gik.settingsstorage.service.setting;
 
-import com.gik.settingsstorage.controllers.RequestClasses.SaveSettingBody;
-import com.gik.settingsstorage.controllers.RequestClasses.UpdateSettingBody;
-import com.gik.settingsstorage.entities.Application;
-import com.gik.settingsstorage.entities.Setting;
-import com.gik.settingsstorage.repository.ApplicationRepository;
+import com.gik.settingsstorage.controller.dto.SettingSaveDto;
+import com.gik.settingsstorage.controller.dto.SettingUpdateDto;
+import com.gik.settingsstorage.entity.Application;
+import com.gik.settingsstorage.entity.Setting;
 import com.gik.settingsstorage.repository.SettingsRepository;
 import com.gik.settingsstorage.service.application.ApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,7 +38,7 @@ public class SettingServiceImp implements SettingService {
 
 	@Override
 	@Transactional
-	public void saveSetting(SaveSettingBody data) {
+	public void saveSetting(SettingSaveDto data) {
 		Application application = applicationService.getApplication(data.getApplicationId());
 		Setting setting = new Setting();
 
@@ -52,7 +51,7 @@ public class SettingServiceImp implements SettingService {
 
 	@Override
 	@Transactional
-	public void updateSetting(UpdateSettingBody data) {
+	public void updateSetting(SettingUpdateDto data) {
 		Setting setting = getSetting(data.getId());
 		setting.setName(data.getName());
 		setting.setValue(data.getValue());
