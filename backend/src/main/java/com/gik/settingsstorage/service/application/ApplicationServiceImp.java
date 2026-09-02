@@ -1,10 +1,9 @@
 package com.gik.settingsstorage.service.application;
 
-import com.gik.settingsstorage.controllers.RequestClasses.SaveApplicationBody;
-import com.gik.settingsstorage.controllers.RequestClasses.UpdateApplicationBody;
-import com.gik.settingsstorage.entities.Account;
-import com.gik.settingsstorage.entities.Application;
-import com.gik.settingsstorage.entities.User;
+import com.gik.settingsstorage.controller.dto.ApplicationSaveDto;
+import com.gik.settingsstorage.controller.dto.ApplicationUpdateDto;
+import com.gik.settingsstorage.entity.Account;
+import com.gik.settingsstorage.entity.Application;
 import com.gik.settingsstorage.repository.ApplicationRepository;
 import com.gik.settingsstorage.service.account.AccountService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,9 +45,10 @@ public class ApplicationServiceImp implements ApplicationService {
 
     @Override
     @Transactional
-    public void saveApplication(SaveApplicationBody data) {
+    public void saveApplication(ApplicationSaveDto data) {
 		Account currentAccount = accountService.getCurrentAccount();
-        Application newApplication = new Application(data.getName());
+        Application newApplication = new Application();
+
 		newApplication.setName(data.getName());
 		newApplication.addUser(currentAccount.getUser());
 
@@ -57,7 +57,7 @@ public class ApplicationServiceImp implements ApplicationService {
 
     @Override
     @Transactional
-    public void updateApplication(UpdateApplicationBody data) {
+    public void updateApplication(ApplicationUpdateDto data) {
         Application application = getApplication(data.getId());
         application.setName(data.getName());
         applicationRepository.save(application);

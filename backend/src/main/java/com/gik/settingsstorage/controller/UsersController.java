@@ -1,7 +1,7 @@
-package com.gik.settingsstorage.controllers;
+package com.gik.settingsstorage.controller;
 
-import com.gik.settingsstorage.controllers.RequestClasses.UpdateUserBody;
-import com.gik.settingsstorage.entities.User;
+import com.gik.settingsstorage.controller.dto.UserUpdateDto;
+import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.service.user.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,7 +53,7 @@ public class UsersController {
 	}
 
 	@PutMapping
-	public ResponseEntity<User> updateUser(@RequestBody UpdateUserBody userData) {
+	public ResponseEntity<User> updateUser(@RequestBody UserUpdateDto userData) {
 		log.info("update user");
 		User user = userServiceInterface.getById(userData.getId());
 		user.setFirstName(userData.getFirstName());

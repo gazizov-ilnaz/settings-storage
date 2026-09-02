@@ -1,10 +1,10 @@
-package com.gik.settingsstorage.controllers;
+package com.gik.settingsstorage.controller;
 
-import com.gik.settingsstorage.controllers.RequestClasses.AuthRequestBody;
-import com.gik.settingsstorage.controllers.RequestClasses.RegisterRequestBody;
-import com.gik.settingsstorage.controllers.RequestClasses.Token;
-import com.gik.settingsstorage.controllers.RequestClasses.UserDTO;
-import com.gik.settingsstorage.entities.Account;
+import com.gik.settingsstorage.controller.dto.AccountLoginDto;
+import com.gik.settingsstorage.controller.dto.AccountRegisterDto;
+import com.gik.settingsstorage.controller.dto.TokenDto;
+import com.gik.settingsstorage.controller.dto.UserDto;
+import com.gik.settingsstorage.entity.Account;
 import com.gik.settingsstorage.enums.UserRole;
 import com.gik.settingsstorage.security.JwtProvider;
 import com.gik.settingsstorage.service.account.AccountService;
@@ -25,14 +25,14 @@ public class AccountsController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<UserDTO> getCurrentUser() throws Exception {
+    public ResponseEntity<UserDto> getCurrentUser() throws Exception {
         Account currentAccount = accountService.getCurrentAccount();
 
         if (currentAccount == null) {
             throw new Exception("no user");
         }
 
-        UserDTO user = new UserDTO(
+        UserDto user = new UserDto(
                 currentAccount.getId(),
                 currentAccount.getLogin(),
                 currentAccount.getEmail(),
@@ -45,7 +45,7 @@ public class AccountsController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Token> register(@RequestBody RegisterRequestBody data) throws Exception {
+    public ResponseEntity<TokenDto> register(@RequestBody AccountRegisterDto data) throws Exception {
         Account account = new Account(
                 data.getEmail(),
                 data.getLogin(),
@@ -53,20 +53,20 @@ public class AccountsController {
                 UserRole.USER
         );
         Account newAccount = accountService.saveAccount(account);
-        Token token = new Token(jwtProvider.generateToken(newAccount.getLogin()));
+        TokenDto tokenDto = new TokenDto(jwtProvider.generateToken(newAccount.getLogin()));
 
-        return ResponseEntity.ok(token);
+        return ResponseEntity.ok(tokenDto);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Token> login(@RequestBody AuthRequestBody data) throws Exception {
+    public ResponseEntity<TokenDto> login(@RequestBody AccountLoginDto data) throws Exception {
         Account account = accountService.findByLoginAndPassword(
                 data.getLogin(),
                 data.getPassword()
         );
-        Token token = new Token(jwtProvider.generateToken(account.getLogin()));
+        TokenDto tokenDto = new TokenDto(jwtProvider.generateToken(account.getLogin()));
 
-        return ResponseEntity.ok(token);
+        return ResponseEntity.ok(tokenDto);
     }
 
     @PutMapping

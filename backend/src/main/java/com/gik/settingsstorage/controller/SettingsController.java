@@ -1,8 +1,8 @@
-package com.gik.settingsstorage.controllers;
+package com.gik.settingsstorage.controller;
 
-import com.gik.settingsstorage.controllers.RequestClasses.SaveSettingBody;
-import com.gik.settingsstorage.controllers.RequestClasses.UpdateSettingBody;
-import com.gik.settingsstorage.entities.Setting;
+import com.gik.settingsstorage.controller.dto.SettingSaveDto;
+import com.gik.settingsstorage.controller.dto.SettingUpdateDto;
+import com.gik.settingsstorage.entity.Setting;
 import com.gik.settingsstorage.service.setting.SettingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -33,13 +33,13 @@ public class SettingsController {
     }
 
     @PostMapping()
-    public ResponseEntity saveSetting(@RequestBody SaveSettingBody setting) {
+    public ResponseEntity saveSetting(@RequestBody SettingSaveDto setting) {
         settingServiceInterface.saveSetting(setting);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping()
-    public ResponseEntity updateSetting(@RequestBody UpdateSettingBody setting) {
+    public ResponseEntity updateSetting(@RequestBody SettingUpdateDto setting) {
         settingServiceInterface.updateSetting(setting);
         return ResponseEntity.ok().build();
     }

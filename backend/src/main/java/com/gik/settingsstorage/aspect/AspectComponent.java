@@ -21,13 +21,13 @@ public class AspectComponent {
 
         long executionTime = System.currentTimeMillis() - start;
 
-//        log.info(joinPoint.getSignature() + " выполнился за " + executionTime + " ms");
+        log.info(joinPoint.getSignature() + " выполнился за " + executionTime + " ms");
 
         return proceed;
     }
 
     @AfterReturning(pointcut = "execution(* com.gik.settingsstorage.service.user.UserServiceImp.*(..))", returning = "result")
     public void logAfterReturning(JoinPoint joinPoint, Object result) {
-//        log.info(joinPoint.getSignature().getName() + " итог " + result.toString());
+        log.info(joinPoint.getSignature().getName() + " итог " + result.toString());
     }
 }

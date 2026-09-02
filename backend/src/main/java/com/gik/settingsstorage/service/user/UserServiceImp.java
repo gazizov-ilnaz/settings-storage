@@ -1,7 +1,7 @@
 package com.gik.settingsstorage.service.user;
 
 import com.gik.settingsstorage.aspect.LogExecutionTime;
-import com.gik.settingsstorage.entities.User;
+import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.repository.UserRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -34,32 +34,21 @@ public class UserServiceImp implements UserService {
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public User getById(int id) {
         return userRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("no id"));
+                .orElseThrow(() -> new IllegalArgumentException("can't find user with such id"));
     }
 
     @Override
     @Transactional
     public User getByName(String name) {
         return userRepository.findUserByFirstName(name)
-                .orElseThrow(() -> new IllegalArgumentException("no name"));
+                .orElseThrow(() -> new IllegalArgumentException("can't find user with such name"));
     }
 
     @LogExecutionTime
     @Override
     @Transactional
     public void saveUser(User user) {
-//        entityManager.persist(setting);
-
         userRepository.save(user);
-
-//        Game g = entityManager.find(Game.class, 4);
-//        entityManager.remove(g);
-
-//        entityManager.createQuery("SELECT name FROM Player WHERE id = 1");
-//        entityManager.createNativeQuery("INSERT INTO player (id, name) VALUES (?, ?)")
-//                .setParameter(1, player.getId())
-//                .setParameter(2, player.getName())
-//                .executeUpdate();
     }
 
     @Override

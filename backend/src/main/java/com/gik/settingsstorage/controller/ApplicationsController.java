@@ -1,8 +1,8 @@
-package com.gik.settingsstorage.controllers;
+package com.gik.settingsstorage.controller;
 
-import com.gik.settingsstorage.controllers.RequestClasses.SaveApplicationBody;
-import com.gik.settingsstorage.controllers.RequestClasses.UpdateApplicationBody;
-import com.gik.settingsstorage.entities.Application;
+import com.gik.settingsstorage.controller.dto.ApplicationSaveDto;
+import com.gik.settingsstorage.controller.dto.ApplicationUpdateDto;
+import com.gik.settingsstorage.entity.Application;
 import com.gik.settingsstorage.service.application.ApplicationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,19 +38,14 @@ public class ApplicationsController {
     }
 
     @PostMapping()
-    public ResponseEntity<String> saveApplication(@RequestBody SaveApplicationBody application) {
+    public ResponseEntity<String> saveApplication(@RequestBody ApplicationSaveDto data) {
         log.info("save application");
-        applicationService.saveApplication(application);
-
-//        HttpHeaders headers = new HttpHeaders();
-//        headers.add("Content-Type", "application/json; charset=utf-8");
-//        return new ResponseEntity<>("", headers, HttpStatus.OK);
-
+        applicationService.saveApplication(data);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping()
-    public ResponseEntity<Void> updateApplication(@RequestBody UpdateApplicationBody application) {
+    public ResponseEntity<Void> updateApplication(@RequestBody ApplicationUpdateDto application) {
         log.info("update application");
         applicationService.updateApplication(application);
         return ResponseEntity.noContent().build();

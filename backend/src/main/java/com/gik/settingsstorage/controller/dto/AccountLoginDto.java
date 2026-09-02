@@ -1,12 +1,11 @@
-package com.gik.settingsstorage.controllers.RequestClasses;
+package com.gik.settingsstorage.controller.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class RegisterRequestBody {
-	String email;
+public class AccountLoginDto {
 	String login;
 	String password;
 }

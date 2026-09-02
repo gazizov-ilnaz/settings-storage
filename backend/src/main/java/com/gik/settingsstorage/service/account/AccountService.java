@@ -1,6 +1,6 @@
 package com.gik.settingsstorage.service.account;
 
-import com.gik.settingsstorage.entities.Account;
+import com.gik.settingsstorage.entity.Account;
 
 public interface AccountService {
     Account findByLogin(String login);

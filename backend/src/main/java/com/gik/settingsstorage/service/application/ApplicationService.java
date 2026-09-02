@@ -1,8 +1,8 @@
 package com.gik.settingsstorage.service.application;
 
-import com.gik.settingsstorage.controllers.RequestClasses.SaveApplicationBody;
-import com.gik.settingsstorage.controllers.RequestClasses.UpdateApplicationBody;
-import com.gik.settingsstorage.entities.Application;
+import com.gik.settingsstorage.controller.dto.ApplicationSaveDto;
+import com.gik.settingsstorage.controller.dto.ApplicationUpdateDto;
+import com.gik.settingsstorage.entity.Application;
 
 import java.util.List;
 
@@ -11,9 +11,9 @@ public interface ApplicationService {
 
     List<Application> getApplications();
 
-    void saveApplication(SaveApplicationBody application);
+    void saveApplication(ApplicationSaveDto application);
 
-    void updateApplication(UpdateApplicationBody application);
+    void updateApplication(ApplicationUpdateDto application);
 
     void deleteApplication(int id);
 }

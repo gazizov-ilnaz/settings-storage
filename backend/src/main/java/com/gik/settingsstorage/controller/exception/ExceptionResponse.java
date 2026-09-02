@@ -1,4 +1,4 @@
-package com.gik.settingsstorage.controllers.exception;
+package com.gik.settingsstorage.controller.exception;
 
 import lombok.Getter;
 import lombok.Setter;
