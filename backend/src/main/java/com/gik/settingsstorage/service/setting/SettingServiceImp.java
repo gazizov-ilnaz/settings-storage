@@ -40,12 +40,11 @@ public class SettingServiceImp implements SettingService {
 	@Transactional
 	public void saveSetting(SettingSaveDto data) {
 		Application application = applicationService.getApplication(data.getApplicationId());
-		Setting setting = new Setting();
-
-		setting.setName(data.getName());
-		setting.setValue(data.getValue());
-		setting.setApplication(application);
-
+		Setting setting = new Setting(
+				data.getName(),
+				data.getValue(),
+				application
+		);
 		settingsRepository.save(setting);
 	}
 
