@@ -38,10 +38,9 @@ public class ApplicationServiceImp implements ApplicationService {
         List<Application> applications = applicationRepository.findAll();
 
 		return applications.stream()
-				.filter(application -> application.getUsers().stream()
-						.anyMatch(user -> user.getId() == currentAccount.getId())
-				).collect(Collectors.toList());
-    }
+				.filter(application -> application.getUser().getId() == currentAccount.getId())
+				.collect(Collectors.toList());
+	}
 
     @Override
     @Transactional
@@ -50,7 +49,7 @@ public class ApplicationServiceImp implements ApplicationService {
         Application newApplication = new Application();
 
 		newApplication.setName(data.getName());
-		newApplication.addUser(currentAccount.getUser());
+		newApplication.setUser(currentAccount.getUser());
 
         applicationRepository.save(newApplication);
     }

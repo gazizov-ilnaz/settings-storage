@@ -28,8 +28,9 @@ public class Setting {
     public Setting() {
     }
 
-    public Setting(String name, String value) {
+    public Setting(String name, String value, Application application) {
         this.name = name;
         this.value = value;
+        this.application = application;
     }
 }
