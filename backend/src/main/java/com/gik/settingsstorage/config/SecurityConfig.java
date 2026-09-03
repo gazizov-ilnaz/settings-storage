@@ -69,14 +69,15 @@ public class SecurityConfig {
         return providerManager;
     }
 
-    private UserDetailsService userDetailsService() {
-        UserDetails userDetails = User.withDefaultPasswordEncoder()
-                .username("login")
-                .password("password")
-                .roles(UserRole.USER.name())
+    @Bean
+    public UserDetailsService userDetailsService() {
+        UserDetails user = User.withDefaultPasswordEncoder()
+                .username("admin")
+                .password("admin")
+                .roles(UserRole.ADMIN.name())
                 .build();
 
-        return new InMemoryUserDetailsManager(userDetails);
+        return new InMemoryUserDetailsManager(user);
     }
 
     @Bean
