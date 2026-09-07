@@ -1,4 +1,4 @@
-package com.gik.settingsstorage.controller.exception;
+package com.gik.settingsstorage.controller.dto;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -7,13 +7,13 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-public class ExceptionResponse {
+public class ExceptionDto {
     private final int status;
     private final String message;
     private final LocalDateTime timestamp;
 
 
-    public ExceptionResponse(int status, String message) {
+    public ExceptionDto(int status, String message) {
         this.status = status;
         this.message = message;
         this.timestamp = LocalDateTime.now();

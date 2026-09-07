@@ -33,20 +33,20 @@ public class SettingsController {
     }
 
     @PostMapping()
-    public ResponseEntity saveSetting(@RequestBody SettingSaveDto setting) {
+    public ResponseEntity<Void> saveSetting(@RequestBody SettingSaveDto setting) {
         settingServiceInterface.saveSetting(setting);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @PutMapping()
-    public ResponseEntity updateSetting(@RequestBody SettingUpdateDto setting) {
+    public ResponseEntity<Void> updateSetting(@RequestBody SettingUpdateDto setting) {
         settingServiceInterface.updateSetting(setting);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity deleteSetting(@PathVariable int id) {
+    public ResponseEntity<Void> deleteSetting(@PathVariable int id) {
         settingServiceInterface.deleteSetting(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 }

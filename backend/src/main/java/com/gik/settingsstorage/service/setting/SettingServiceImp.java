@@ -6,6 +6,7 @@ import com.gik.settingsstorage.entity.Application;
 import com.gik.settingsstorage.entity.Setting;
 import com.gik.settingsstorage.repository.SettingsRepository;
 import com.gik.settingsstorage.service.application.ApplicationService;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -60,6 +61,10 @@ public class SettingServiceImp implements SettingService {
 	@Override
 	@Transactional
 	public void deleteSetting(int id) {
+		if (!settingsRepository.existsById(id)) {
+			throw new EntityNotFoundException("Settings with id=" + id + " not found.");
+		}
+
 		settingsRepository.deleteById(id);
 	}
 }

@@ -15,7 +15,7 @@ import java.util.List;
 @RestController
 @RequestMapping("api/applications")
 public class ApplicationsController {
-    private static final Logger log = LoggerFactory.getLogger(UsersController.class);
+    private static final Logger log = LoggerFactory.getLogger(ApplicationsController.class);
     private final ApplicationService applicationService;
 
     @Autowired

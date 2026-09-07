@@ -32,7 +32,6 @@ public class UsersController {
 	public ResponseEntity<User> getById(@PathVariable int id) {
 		log.info("get user by id");
 		User user = userServiceInterface.getById(id);
-
 		return ResponseEntity.ok(user);
 	}
 
@@ -40,7 +39,6 @@ public class UsersController {
 	public ResponseEntity<User> getByName(@RequestParam(name = "name") String name) {
 		log.info("get user by name");
 		User user = userServiceInterface.getByName(name);
-
 		return ResponseEntity.ok(user);
 	}
 
@@ -48,7 +46,6 @@ public class UsersController {
 	public ResponseEntity<User> saveUser(@RequestBody User user) {
 		log.info("save new user");
 		userServiceInterface.saveUser(user);
-
 		return ResponseEntity.ok().build();
 	}
 
@@ -65,10 +62,9 @@ public class UsersController {
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity deleteUser(@PathVariable int id) {
+	public ResponseEntity<Void> deleteUser(@PathVariable int id) {
 		log.info("delete user");
 		userServiceInterface.deleteUser(id);
-
-		return ResponseEntity.ok().build();
+		return ResponseEntity.noContent().build();
 	}
 }

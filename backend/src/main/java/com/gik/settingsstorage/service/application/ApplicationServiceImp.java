@@ -6,6 +6,7 @@ import com.gik.settingsstorage.entity.Account;
 import com.gik.settingsstorage.entity.Application;
 import com.gik.settingsstorage.repository.ApplicationRepository;
 import com.gik.settingsstorage.service.account.AccountService;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -65,6 +66,10 @@ public class ApplicationServiceImp implements ApplicationService {
     @Override
     @Transactional
     public void deleteApplication(int id) {
+		if (!applicationRepository.existsById(id)) {
+			throw new EntityNotFoundException("Application with id=" + id + " not found.");
+		}
+
         applicationRepository.deleteById(id);
     }
 }

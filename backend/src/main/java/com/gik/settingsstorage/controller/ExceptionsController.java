@@ -1,0 +1,36 @@
+package com.gik.settingsstorage.controller;
+
+import com.gik.settingsstorage.controller.dto.ExceptionDto;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+
+@ControllerAdvice
+public class ExceptionsController {
+
+    @ExceptionHandler(Throwable.class)
+    public ResponseEntity<ExceptionDto> handleException(Throwable throwable) {
+        HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
+
+        if (throwable instanceof IllegalArgumentException) {
+            status = HttpStatus.BAD_REQUEST;
+        } else if (throwable instanceof jakarta.persistence.EntityNotFoundException) {
+            status = HttpStatus.NOT_FOUND;
+        } else if (throwable instanceof org.springframework.security.access.AccessDeniedException) {
+            status = HttpStatus.UNAUTHORIZED;
+        }
+
+        ExceptionDto responseBody = new ExceptionDto(status.value(), throwable.getMessage());
+
+        return new ResponseEntity<>(responseBody, buildHeaders(), status);
+    }
+
+    private HttpHeaders buildHeaders() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return headers;
+    }
+}

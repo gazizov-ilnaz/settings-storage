@@ -70,16 +70,14 @@ public class AccountsController {
     }
 
     @PutMapping
-    public ResponseEntity updateAccount(@RequestBody Account account) {
+    public ResponseEntity<Void> updateAccount(@RequestBody Account account) {
         accountService.updateAccount(account);
-
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity deleteAccount(@PathVariable int id) throws Exception {
+    public ResponseEntity<Void> deleteAccount(@PathVariable int id) throws Exception {
         accountService.deleteAccount(id);
-
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 }
