@@ -6,15 +6,18 @@ variables:
   BACKEND_IMAGE: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_REF_SLUG
   FRONTEND_IMAGE: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_REF_SLUG
 
-build-backend-docker:
-  stage: build
+.docker_build:
   image: docker:29.3.1
   services:
     - docker:29.3.1-dind
-  tags:
-    - vps-deploy
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+
+build-backend-docker:
+  stage: build
+  tags:
+    - vps-deploy
+  extends: .docker_build
   script:
     - cd backend
     - docker build -t $BACKEND_IMAGE .
@@ -26,13 +29,9 @@ build-backend-docker:
 
 build-frontend-docker:
   stage: build
-  image: docker:29.3.1
-  services:
-    - docker:29.3.1-dind
   tags:
     - vps-deploy
-  before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  extends: .docker_build
   script:
     - cd frontend
     - docker build -t $FRONTEND_IMAGE .
@@ -56,5 +55,13 @@ deploy-to-vps:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker compose pull
     - docker compose up --build -d --remove-orphans
+  environment:
+    name: production
+    deployment_tier: production
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
