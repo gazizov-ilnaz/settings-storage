@@ -1,11 +1,12 @@
 import React, {type ChangeEventHandler, type FC, useCallback, useEffect} from 'react';
 import type {Application} from "@/types/Applicaton.ts";
-import {Box, Button, createListCollection, Input, Listbox, useDialog} from "@chakra-ui/react";
+import {Button, createListCollection, Input, Listbox, useDialog} from "@chakra-ui/react";
 import MenuButton from "@/components/MenuButton";
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
-import {LuPlus, LuRefreshCcw} from "react-icons/lu";
+import {LuPlus} from "react-icons/lu";
+import {ButtonRefresh} from "@/components/ButtonRefresh";
 
 const ApplicationsTable: FC = observer(() => {
 	const {userStore, applicationsStore} = useStore();
@@ -94,12 +95,11 @@ const ApplicationsTable: FC = observer(() => {
 			>
 				{`Delete ${applicationsStore.selectedApplication?.name}?`}
 			</CustomDialog>
-			<Button
+			<ButtonRefresh
 				variant="ghost"
 				onClick={getAllApplications}
-			>
-				<LuRefreshCcw size={24}/>
-			</Button>
+				isLoading={applicationsStore.fetcher.isLoading}
+			/>
 			<Button
 				variant="ghost"
 				onClick={() => dialogCreate.setOpen(true)}

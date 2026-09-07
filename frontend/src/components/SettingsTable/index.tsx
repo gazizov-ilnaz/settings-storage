@@ -1,11 +1,12 @@
 import React, {type ChangeEventHandler, type FC, useCallback, useEffect} from "react";
 import MenuButton from "@/components/MenuButton";
-import {LuPlus, LuRefreshCcw} from "react-icons/lu";
+import {LuPlus} from "react-icons/lu";
 import {Button, Input, Table, useDialog} from "@chakra-ui/react";
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
 import type {Setting} from "@/types/Setting.ts";
+import {ButtonRefresh} from "@/components/ButtonRefresh";
 
 const SettingsTable: FC = observer(() => {
 	const {applicationsStore, settingsStore} = useStore();
@@ -113,12 +114,11 @@ const SettingsTable: FC = observer(() => {
 			>
 				{`Delete ${settingsStore.selectedSetting?.name}?`}
 			</CustomDialog>
-			<Button
+			<ButtonRefresh
 				variant="ghost"
 				onClick={getAllSettings}
-			>
-				<LuRefreshCcw size={24}/>
-			</Button>
+				isLoading={settingsStore.fetcher.isLoading}
+			/>
 			<Button
 				variant="ghost"
 				onClick={openCreateSettingDialog}
