@@ -4,6 +4,7 @@ import com.gik.settingsstorage.controller.dto.ApplicationSaveDto;
 import com.gik.settingsstorage.controller.dto.ApplicationUpdateDto;
 import com.gik.settingsstorage.entity.Application;
 import com.gik.settingsstorage.service.application.ApplicationService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,14 +39,14 @@ public class ApplicationsController {
     }
 
     @PostMapping()
-    public ResponseEntity<String> saveApplication(@RequestBody ApplicationSaveDto data) {
+    public ResponseEntity<String> saveApplication(@Valid @RequestBody ApplicationSaveDto data) {
         log.info("save application");
         applicationService.saveApplication(data);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping()
-    public ResponseEntity<Void> updateApplication(@RequestBody ApplicationUpdateDto application) {
+    public ResponseEntity<Void> updateApplication(@Valid @RequestBody ApplicationUpdateDto application) {
         log.info("update application");
         applicationService.updateApplication(application);
         return ResponseEntity.noContent().build();

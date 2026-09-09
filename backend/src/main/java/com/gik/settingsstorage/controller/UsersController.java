@@ -3,6 +3,7 @@ package com.gik.settingsstorage.controller;
 import com.gik.settingsstorage.controller.dto.UserUpdateDto;
 import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.service.user.UserService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,7 +51,7 @@ public class UsersController {
 	}
 
 	@PutMapping
-	public ResponseEntity<User> updateUser(@RequestBody UserUpdateDto userData) {
+	public ResponseEntity<User> updateUser(@Valid @RequestBody UserUpdateDto userData) {
 		log.info("update user");
 		User user = userServiceInterface.getById(userData.getId());
 		user.setFirstName(userData.getFirstName());

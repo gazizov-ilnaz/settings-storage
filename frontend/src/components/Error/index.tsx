@@ -53,7 +53,7 @@ export const Error = observer(() => {
 							<Alert.Title>
 								{error.status.toUpperCase()}
 							</Alert.Title>
-							<Alert.Description>
+							<Alert.Description whiteSpace="pre-line">
 								{error.message}
 							</Alert.Description>
 						</Alert.Content>
