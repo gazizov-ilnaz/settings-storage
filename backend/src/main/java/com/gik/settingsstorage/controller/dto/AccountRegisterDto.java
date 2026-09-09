@@ -8,7 +8,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class AccountRegisterDto {
 	@NotBlank(message = "Email is required")
-	@Size(min = 2, max = 255, message = "Email length must be between 2 and 255 characters")
+	@Email(message = "Invalid Email")
 	String email;
 
 	@NotBlank(message = "Login is required")
