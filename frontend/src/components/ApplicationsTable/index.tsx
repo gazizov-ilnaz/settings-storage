@@ -49,7 +49,7 @@ const ApplicationsTable: FC = observer(() => {
 	const applicationsCollection = applicationsStore.applications ? createListCollection({
 		items: applicationsStore.applications.map(application => ({
 			label: application.name,
-			value: application.id,
+			value: String(application.id),
 			application: application,
 		}))
 	}) : null;
@@ -110,11 +110,12 @@ const ApplicationsTable: FC = observer(() => {
 				<Listbox.Root
 					variant="subtle"
 					collection={applicationsCollection}
+					value={applicationsStore.selectedApplication ? [String(applicationsStore.selectedApplication.id)] : []}
 					onValueChange={(details) =>
 						handleSetSelectedApplication(details.items[0].application)
 					}
 				>
-					<Listbox.Content minH="400px" maxH="400px">
+					<Listbox.Content minH="400px" maxH="400px" minW="400px" maxW="400px">
 						{applicationsCollection.items.map((item) => (
 							<Listbox.Item
 								item={item}
@@ -122,8 +123,12 @@ const ApplicationsTable: FC = observer(() => {
 								minH="60px"
 								maxH="60px"
 							>
-								<Listbox.ItemText>
-									{item.label.length > 30 ? `${item.label.slice(0, 30)}...` : item.label}
+								<Listbox.ItemText
+									textOverflow="ellipsis"
+									overflow="hidden"
+									whiteSpace="nowrap"
+								>
+									{item.label}
 								</Listbox.ItemText>
 								<MenuButton
 									item={item.application}
