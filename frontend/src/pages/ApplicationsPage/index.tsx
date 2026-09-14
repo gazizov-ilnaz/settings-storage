@@ -10,7 +10,7 @@ const ApplicationsPage: FC = observer(() => {
 
 	return (
 		<>
-			<Grid templateColumns="repeat(2, 1fr)" gap="6">
+			<Grid templateColumns="repeat(2, 1fr)" gap="3">
 				<Box flex="1">
 					<ApplicationsTable/>
 				</Box>

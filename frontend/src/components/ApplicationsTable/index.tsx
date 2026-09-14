@@ -115,7 +115,10 @@ const ApplicationsTable: FC = observer(() => {
 						handleSetSelectedApplication(details.items[0].application)
 					}
 				>
-					<Listbox.Content minH="400px" maxH="400px" minW="400px" maxW="400px">
+					<Listbox.Content
+						height="400px"
+						minW="400px"
+					>
 						{applicationsCollection.items.map((item) => (
 							<Listbox.Item
 								item={item}

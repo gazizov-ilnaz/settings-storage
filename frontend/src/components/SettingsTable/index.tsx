@@ -1,7 +1,7 @@
 import React, {type ChangeEventHandler, type FC, useCallback, useEffect} from "react";
 import MenuButton from "@/components/MenuButton";
 import {LuPlus} from "react-icons/lu";
-import {Button, Input, Table, useDialog} from "@chakra-ui/react";
+import {Box, Button, Input, Table, useDialog} from "@chakra-ui/react";
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
@@ -71,16 +71,20 @@ const SettingsTable: FC = observer(() => {
 					text: "Create",
 				}}
 			>
-				<Input
-					name="SettingName"
-					placeholder="Setting name"
-					onChange={changeSettingName}
-				/>
-				<Input
-					name="SettingValue"
-					placeholder="Setting value"
-					onChange={changeSettingValue}
-				/>
+				<Box padding="5px 0">
+					<Input
+						name="SettingName"
+						placeholder="Setting name"
+						onChange={changeSettingName}
+					/>
+				</Box>
+				<Box>
+					<Input
+						name="SettingValue"
+						placeholder="Setting value"
+						onChange={changeSettingValue}
+					/>
+				</Box>
 			</CustomDialog>
 			<CustomDialog
 				title="Edit setting"
@@ -90,18 +94,22 @@ const SettingsTable: FC = observer(() => {
 					text: "Edit",
 				}}
 			>
-				<Input
-					name="SettingName"
-					defaultValue={settingsStore.selectedSetting?.name}
-					placeholder="Setting name"
-					onChange={changeSettingName}
-				/>
-				<Input
-					name="SettingValue"
-					defaultValue={settingsStore.selectedSetting?.value}
-					placeholder="Setting value"
-					onChange={changeSettingValue}
-				/>
+				<Box padding="5px 0">
+					<Input
+						name="SettingName"
+						defaultValue={settingsStore.selectedSetting?.name}
+						placeholder="Setting name"
+						onChange={changeSettingName}
+					/>
+				</Box>
+				<Box>
+					<Input
+						name="SettingValue"
+						defaultValue={settingsStore.selectedSetting?.value}
+						placeholder="Setting value"
+						onChange={changeSettingValue}
+					/>
+				</Box>
 			</CustomDialog>
 			<CustomDialog
 				title="Delete setting"
@@ -128,10 +136,11 @@ const SettingsTable: FC = observer(() => {
 			<Table.ScrollArea
 				borderWidth="1px"
 				rounded="md"
-				height="400px"
+				height="385px"
+				minW="400px"
 				padding="4px"
 			>
-				<Table.Root size="sm" interactive>
+				<Table.Root interactive>
 					<Table.Body>
 						{settingsStore.settings?.map((item) => (
 							<Table.Row
