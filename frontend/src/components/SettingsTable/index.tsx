@@ -136,7 +136,7 @@ const SettingsTable: FC = observer(() => {
 			<Table.ScrollArea
 				borderWidth="1px"
 				rounded="md"
-				height="385px"
+				height="400px"
 				minW="400px"
 				padding="4px"
 			>
