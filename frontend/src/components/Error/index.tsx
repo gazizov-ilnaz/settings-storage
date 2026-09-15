@@ -6,19 +6,6 @@ import {useStore} from "@/stores/rootStore.ts";
 export const Error = observer(() => {
 	const {errorStore} = useStore();
 
-	const getStatusColor = (status: string) => {
-		switch (status.toLowerCase()) {
-			case "error":
-				return "red";
-			case "warning":
-				return "yellow";
-			case "success":
-				return "green";
-			default:
-				return "transparent";
-		}
-	};
-
 	return (
 		<Box
 			position="fixed"
@@ -60,14 +47,12 @@ export const Error = observer(() => {
 						key={error.id}
 						status={error.status}
 						variant="surface"
-						color={getStatusColor(error.status)}
 					>
 						<Alert.Content flex="1">
 							<Alert.Title>
 								<Text
 									fontWeight="700"
 									marginBottom="xs"
-									color={getStatusColor(error.status)}
 								>
 									[!] {error.status.toUpperCase()}
 								</Text>
