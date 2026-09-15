@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class ApplicationServiceImp implements ApplicationService {
@@ -36,12 +35,8 @@ public class ApplicationServiceImp implements ApplicationService {
     @Transactional
     public List<Application> getApplications() {
         Account currentAccount = accountService.getCurrentAccount();
-        List<Application> applications = applicationRepository.findAll();
-
-		return applications.stream()
-				.filter(application -> application.getUser().getId() == currentAccount.getId())
-				.collect(Collectors.toList());
-	}
+        return applicationRepository.findAllByUser_Id(currentAccount.getId());
+    }
 
     @Override
     @Transactional
