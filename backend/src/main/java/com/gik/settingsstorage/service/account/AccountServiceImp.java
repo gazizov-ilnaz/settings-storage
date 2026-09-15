@@ -5,6 +5,7 @@ import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.enums.UserRole;
 import com.gik.settingsstorage.repository.AccountRepository;
 import com.gik.settingsstorage.service.user.UserService;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -97,12 +98,16 @@ public class AccountServiceImp implements AccountService {
     public void deleteAccount(int id) throws Exception {
         Account currentAccount = getCurrentAccount();
 
-        if (currentAccount.getRole() == UserRole.ADMIN){
-            userService.deleteUser(id);
-            accountRepository.deleteById(id);
-        } else {
-            throw new Exception("Only users with the ADMIN role have the right to delete users");
+        if (currentAccount.getRole() != UserRole.ADMIN){
+            throw new Exception("Only users with ADMIN role have right to delete users");
         }
+
+        if (!accountRepository.existsById(id)) {
+            throw new EntityNotFoundException("Account with id=" + id + " not found.");
+        }
+
+        userService.deleteUser(id);
+        accountRepository.deleteById(id);
     }
 
     private PasswordEncoder passwordEncoder() {

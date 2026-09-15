@@ -3,6 +3,7 @@ package com.gik.settingsstorage.controller;
 import com.gik.settingsstorage.controller.dto.UserUpdateDto;
 import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.service.user.UserService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +33,6 @@ public class UsersController {
 	public ResponseEntity<User> getById(@PathVariable int id) {
 		log.info("get user by id");
 		User user = userServiceInterface.getById(id);
-
 		return ResponseEntity.ok(user);
 	}
 
@@ -40,7 +40,6 @@ public class UsersController {
 	public ResponseEntity<User> getByName(@RequestParam(name = "name") String name) {
 		log.info("get user by name");
 		User user = userServiceInterface.getByName(name);
-
 		return ResponseEntity.ok(user);
 	}
 
@@ -48,12 +47,11 @@ public class UsersController {
 	public ResponseEntity<User> saveUser(@RequestBody User user) {
 		log.info("save new user");
 		userServiceInterface.saveUser(user);
-
 		return ResponseEntity.ok().build();
 	}
 
 	@PutMapping
-	public ResponseEntity<User> updateUser(@RequestBody UserUpdateDto userData) {
+	public ResponseEntity<User> updateUser(@Valid @RequestBody UserUpdateDto userData) {
 		log.info("update user");
 		User user = userServiceInterface.getById(userData.getId());
 		user.setFirstName(userData.getFirstName());
@@ -65,10 +63,9 @@ public class UsersController {
 	}
 
 	@DeleteMapping("/{id}")
-	public ResponseEntity deleteUser(@PathVariable int id) {
+	public ResponseEntity<Void> deleteUser(@PathVariable int id) {
 		log.info("delete user");
 		userServiceInterface.deleteUser(id);
-
-		return ResponseEntity.ok().build();
+		return ResponseEntity.noContent().build();
 	}
 }

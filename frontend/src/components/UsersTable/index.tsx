@@ -1,11 +1,11 @@
 import React, {type FC, useCallback, useEffect} from "react";
 import MenuButton from "@/components/MenuButton";
-import {Button, Table, useDialog} from "@chakra-ui/react";
-import {LuRefreshCcw} from "react-icons/lu";
+import {Table, useDialog} from "@chakra-ui/react";
 import type {User} from "@/types/User.ts";
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
+import {ButtonRefresh} from "@/components/ButtonRefresh";
 
 const UsersTable: FC = observer(() => {
 	const {userStore, administrationStore} = useStore();
@@ -45,12 +45,11 @@ const UsersTable: FC = observer(() => {
 			>
 				{`Delete ${administrationStore.selectedUser?.firstName}?`}
 			</CustomDialog>
-			<Button
+			<ButtonRefresh
 				variant="ghost"
 				onClick={getAllUsers}
-			>
-				<LuRefreshCcw size={24}/>
-			</Button>
+				isLoading={administrationStore.fetcher.isLoading}
+			/>
 			<Table.ScrollArea borderWidth="1px" rounded="md" height="400px">
 				<Table.Root size="sm" interactive>
 					<Table.Body>

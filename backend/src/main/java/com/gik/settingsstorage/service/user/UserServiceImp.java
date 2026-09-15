@@ -4,6 +4,7 @@ import com.gik.settingsstorage.aspect.LogExecutionTime;
 import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.repository.UserRepository;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -61,8 +62,11 @@ public class UserServiceImp implements UserService {
     @Override
     @Transactional
     public void deleteUser(int id) {
-        User user = getById(id);
-        userRepository.delete(user);
+        if (!userRepository.existsById(id)) {
+            throw new EntityNotFoundException("User with id=" + id + " not found.");
+        }
+
+        userRepository.deleteById(id);
     }
 
 }

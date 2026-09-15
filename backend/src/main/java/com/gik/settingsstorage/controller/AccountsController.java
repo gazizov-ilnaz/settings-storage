@@ -8,6 +8,7 @@ import com.gik.settingsstorage.entity.Account;
 import com.gik.settingsstorage.enums.UserRole;
 import com.gik.settingsstorage.security.JwtProvider;
 import com.gik.settingsstorage.service.account.AccountService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -45,7 +46,7 @@ public class AccountsController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<TokenDto> register(@RequestBody AccountRegisterDto data) throws Exception {
+    public ResponseEntity<TokenDto> register(@Valid @RequestBody AccountRegisterDto data) throws Exception {
         Account account = new Account(
                 data.getEmail(),
                 data.getLogin(),
@@ -59,7 +60,7 @@ public class AccountsController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<TokenDto> login(@RequestBody AccountLoginDto data) throws Exception {
+    public ResponseEntity<TokenDto> login(@Valid @RequestBody AccountLoginDto data) throws Exception {
         Account account = accountService.findByLoginAndPassword(
                 data.getLogin(),
                 data.getPassword()
@@ -70,16 +71,14 @@ public class AccountsController {
     }
 
     @PutMapping
-    public ResponseEntity updateAccount(@RequestBody Account account) {
+    public ResponseEntity<Void> updateAccount(@RequestBody Account account) {
         accountService.updateAccount(account);
-
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity deleteAccount(@PathVariable int id) throws Exception {
+    public ResponseEntity<Void> deleteAccount(@PathVariable int id) throws Exception {
         accountService.deleteAccount(id);
-
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 }

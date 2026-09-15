@@ -1,6 +1,6 @@
 import React from "react";
 import {observer} from "mobx-react-lite";
-import {Alert, Stack, CloseButton, Box, Button} from "@chakra-ui/react";
+import {Alert, Stack, CloseButton, Box, Button, Text} from "@chakra-ui/react";
 import {useStore} from "@/stores/rootStore.ts";
 
 export const Error = observer(() => {
@@ -30,7 +30,7 @@ export const Error = observer(() => {
 						marginBottom="2"
 						onClick={() => errorStore.clearAll()}
 					>
-						Close All ({errorStore.errors.length})
+						<Text>[×] Close All ({errorStore.errors.length})</Text>
 					</Button>
 				)}
 			</Stack>
@@ -48,17 +48,28 @@ export const Error = observer(() => {
 						status={error.status}
 						variant="surface"
 					>
-						<Alert.Indicator/>
 						<Alert.Content flex="1">
 							<Alert.Title>
-								{error.status.toUpperCase()}
+								<Text
+									fontWeight="700"
+									marginBottom="xs"
+								>
+									[!] {error.status.toUpperCase()}
+								</Text>
 							</Alert.Title>
 							<Alert.Description>
-								{error.message}
+								<Text
+									whiteSpace="pre-line"
+									fontFamily="mono"
+								>
+									{error.message}
+								</Text>
 							</Alert.Description>
 						</Alert.Content>
 						<CloseButton
+							size="sm"
 							onClick={() => errorStore.clearError(error.id)}
+							flexShrink={0}
 						/>
 					</Alert.Root>
 				))}

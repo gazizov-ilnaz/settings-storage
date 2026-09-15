@@ -48,6 +48,7 @@ export class ApplicationsStore {
 
 		runInAction(() => {
 			this.newApplicationName = '';
+			this.selectedApplication = undefined;
 		});
 	}
 
@@ -67,6 +68,7 @@ export class ApplicationsStore {
 
 		runInAction(() => {
 			this.newApplicationName = '';
+			this.selectedApplication = undefined;
 		});
 	}
 

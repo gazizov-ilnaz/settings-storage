@@ -4,6 +4,7 @@ import com.gik.settingsstorage.controller.dto.SettingSaveDto;
 import com.gik.settingsstorage.controller.dto.SettingUpdateDto;
 import com.gik.settingsstorage.entity.Setting;
 import com.gik.settingsstorage.service.setting.SettingService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,20 +34,20 @@ public class SettingsController {
     }
 
     @PostMapping()
-    public ResponseEntity saveSetting(@RequestBody SettingSaveDto setting) {
+    public ResponseEntity<Void> saveSetting(@Valid @RequestBody SettingSaveDto setting) {
         settingServiceInterface.saveSetting(setting);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @PutMapping()
-    public ResponseEntity updateSetting(@RequestBody SettingUpdateDto setting) {
+    public ResponseEntity<Void> updateSetting(@Valid @RequestBody SettingUpdateDto setting) {
         settingServiceInterface.updateSetting(setting);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity deleteSetting(@PathVariable int id) {
+    public ResponseEntity<Void> deleteSetting(@PathVariable int id) {
         settingServiceInterface.deleteSetting(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 }

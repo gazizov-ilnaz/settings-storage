@@ -1,0 +1,5 @@
+opencode.json
+.playwright-cli/
+.opencode
+.claude
+.agents

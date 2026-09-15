@@ -1,11 +1,12 @@
 import React, {type ChangeEventHandler, type FC, useCallback, useEffect} from 'react';
 import type {Application} from "@/types/Applicaton.ts";
-import {Box, Button, createListCollection, Input, Listbox, useDialog} from "@chakra-ui/react";
+import {Button, createListCollection, Input, Listbox, useDialog} from "@chakra-ui/react";
 import MenuButton from "@/components/MenuButton";
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
-import {LuPlus, LuRefreshCcw} from "react-icons/lu";
+import {LuPlus} from "react-icons/lu";
+import {ButtonRefresh} from "@/components/ButtonRefresh";
 
 const ApplicationsTable: FC = observer(() => {
 	const {userStore, applicationsStore} = useStore();
@@ -48,7 +49,7 @@ const ApplicationsTable: FC = observer(() => {
 	const applicationsCollection = applicationsStore.applications ? createListCollection({
 		items: applicationsStore.applications.map(application => ({
 			label: application.name,
-			value: application.id,
+			value: String(application.id),
 			application: application,
 		}))
 	}) : null;
@@ -94,12 +95,11 @@ const ApplicationsTable: FC = observer(() => {
 			>
 				{`Delete ${applicationsStore.selectedApplication?.name}?`}
 			</CustomDialog>
-			<Button
+			<ButtonRefresh
 				variant="ghost"
 				onClick={getAllApplications}
-			>
-				<LuRefreshCcw size={24}/>
-			</Button>
+				isLoading={applicationsStore.fetcher.isLoading}
+			/>
 			<Button
 				variant="ghost"
 				onClick={() => dialogCreate.setOpen(true)}
@@ -110,11 +110,16 @@ const ApplicationsTable: FC = observer(() => {
 				<Listbox.Root
 					variant="subtle"
 					collection={applicationsCollection}
+					value={applicationsStore.selectedApplication ? [String(applicationsStore.selectedApplication.id)] : []}
 					onValueChange={(details) =>
 						handleSetSelectedApplication(details.items[0].application)
 					}
 				>
-					<Listbox.Content minH="400px" maxH="400px">
+					<Listbox.Content
+						minW="400px"
+						minH="400px"
+						maxH="400px"
+					>
 						{applicationsCollection.items.map((item) => (
 							<Listbox.Item
 								item={item}
@@ -122,8 +127,12 @@ const ApplicationsTable: FC = observer(() => {
 								minH="60px"
 								maxH="60px"
 							>
-								<Listbox.ItemText>
-									{item.label.length > 30 ? `${item.label.slice(0, 30)}...` : item.label}
+								<Listbox.ItemText
+									textOverflow="ellipsis"
+									overflow="hidden"
+									whiteSpace="nowrap"
+								>
+									{item.label}
 								</Listbox.ItemText>
 								<MenuButton
 									item={item.application}
