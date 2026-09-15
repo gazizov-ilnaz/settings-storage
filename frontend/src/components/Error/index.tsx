@@ -13,7 +13,7 @@ export const Error = observer(() => {
 			right="4"
 			zIndex="9999"
 			width="100%"
-			maxWidth="400px"
+			maxWidth="420px"
 			display="flex"
 			flexDirection="column"
 		>
@@ -47,6 +47,7 @@ export const Error = observer(() => {
 						key={error.id}
 						status={error.status}
 						variant="surface"
+						width="400px"
 					>
 						<Alert.Content flex="1">
 							<Alert.Title>
@@ -61,6 +62,7 @@ export const Error = observer(() => {
 								<Text
 									whiteSpace="pre-line"
 									fontFamily="mono"
+									width="320px"
 								>
 									{error.message}
 								</Text>
