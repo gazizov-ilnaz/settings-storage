@@ -49,6 +49,7 @@ const UserLoginForm: FC<IUserLoginFormProps> = observer((props) => {
 							width="100%"
 							endElement={
 								<Button
+									aria-label={showPassword ? "Hide password" : "Show password"}
 									variant="ghost"
 									size="sm"
 									onClick={() => setShowPassword(!showPassword)}

@@ -4,9 +4,8 @@ import {ClientOnly, IconButton, Skeleton, Span} from "@chakra-ui/react"
 import {ThemeProvider, useTheme} from "next-themes"
 import type {ThemeProviderProps} from "next-themes"
 import * as React from "react"
-import {LuMoon, LuSun} from "react-icons/lu"
 import { MorphIcon } from "morphicons/react";
-import { Sun, Moon } from "lucide"; // data, not components
+import { Sun, Moon } from "lucide";
 
 export interface ColorModeProviderProps extends ThemeProviderProps {
 }

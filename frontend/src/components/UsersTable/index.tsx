@@ -1,6 +1,6 @@
 import React, {type FC, useCallback, useEffect} from "react";
 import MenuButton from "@/components/MenuButton";
-import {Table, useDialog} from "@chakra-ui/react";
+import {Table, Text, useDialog} from "@chakra-ui/react";
 import type {User} from "@/types/User.ts";
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
@@ -43,19 +43,33 @@ const UsersTable: FC = observer(() => {
 					text: "Delete",
 				}}
 			>
-				{`Delete ${administrationStore.selectedUser?.firstName}?`}
+				{`Delete ${administrationStore.selectedUser?.firstName} ${administrationStore.selectedUser?.lastName}?`}
 			</CustomDialog>
-			<ButtonRefresh
-				variant="ghost"
-				onClick={getAllUsers}
-				isLoading={administrationStore.fetcher.isLoading}
-			/>
+		<ButtonRefresh
+			aria-label="Refresh users"
+			variant="ghost"
+			onClick={getAllUsers}
+			isLoading={administrationStore.fetcher.isLoading}
+		/>
+		{administrationStore.users && administrationStore.users.length > 0 ? (
 			<Table.ScrollArea borderWidth="1px" rounded="md" height="400px">
 				<Table.Root size="sm" interactive>
+					<Table.Header>
+						<Table.Row>
+							<Table.ColumnHeader>Name</Table.ColumnHeader>
+							<Table.ColumnHeader>Login</Table.ColumnHeader>
+							<Table.ColumnHeader>Email</Table.ColumnHeader>
+							<Table.ColumnHeader>Role</Table.ColumnHeader>
+							<Table.ColumnHeader textAlign="end" width={70}/>
+						</Table.Row>
+					</Table.Header>
 					<Table.Body>
-						{administrationStore.users?.map((item) => (
+						{administrationStore.users.map((item) => (
 							<Table.Row key={item.id}>
-								<Table.Cell>{item.firstName}</Table.Cell>
+								<Table.Cell>{item.firstName} {item.lastName}</Table.Cell>
+								<Table.Cell>{item.login}</Table.Cell>
+								<Table.Cell>{item.email}</Table.Cell>
+								<Table.Cell>{item.role}</Table.Cell>
 								<Table.Cell textAlign="end" width={70}>
 									<MenuButton
 										item={item}
@@ -68,6 +82,11 @@ const UsersTable: FC = observer(() => {
 					</Table.Body>
 				</Table.Root>
 			</Table.ScrollArea>
+		) : (
+			<Text color="fg.muted" textAlign="center" py="8">
+				No users found.
+			</Text>
+		)}
 		</>
 	);
 })

@@ -80,9 +80,7 @@ const ProfileCard = observer(() => {
 										Edit Profile
 									</Menu.Item>
 									<Menu.Item
-										value="delete"
-										color="fg.error"
-										_hover={{bg: "bg.error", color: "fg.error"}}
+										value="logout"
 										onClick={async () => {
 											await userStore.logoutUser();
 										}}

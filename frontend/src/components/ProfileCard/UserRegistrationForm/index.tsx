@@ -1,5 +1,5 @@
 import React, {type ChangeEventHandler, type FC, useState} from "react";
-import {Button, Field, Input, InputGroup, Stack, Tabs} from "@chakra-ui/react";
+import {Button, Field, Input, InputGroup, Stack} from "@chakra-ui/react";
 import type {IUserRegistrationFormProps} from "@/components/ProfileCard/UserRegistrationForm/types.ts";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
@@ -63,6 +63,7 @@ const UserRegistrationForm: FC<IUserRegistrationFormProps> = observer((props) =>
 							width="100%"
 							endElement={
 								<Button
+									aria-label={showPassword ? "Hide password" : "Show password"}
 									variant="ghost"
 									size="sm"
 									onClick={() => setShowPassword(!showPassword)}
@@ -76,6 +77,7 @@ const UserRegistrationForm: FC<IUserRegistrationFormProps> = observer((props) =>
 								name="Password"
 								type={showPassword ? "text" : "password"}
 								placeholder="Minimum 6 characters"
+								minLength={6}
 								onChange={changePassword}
 							/>
 						</InputGroup>

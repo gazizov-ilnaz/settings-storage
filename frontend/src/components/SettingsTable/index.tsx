@@ -1,7 +1,7 @@
 import React, {type ChangeEventHandler, type FC, useCallback, useEffect} from "react";
 import MenuButton from "@/components/MenuButton";
 import {LuPlus} from "react-icons/lu";
-import {Box, Button, Input, Table, useDialog} from "@chakra-ui/react";
+import {Box, Button, Flex, Input, Table, Text, useDialog} from "@chakra-ui/react";
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
@@ -122,27 +122,32 @@ const SettingsTable: FC = observer(() => {
 			>
 				{`Delete ${settingsStore.selectedSetting?.name}?`}
 			</CustomDialog>
-			<ButtonRefresh
-				variant="ghost"
-				onClick={getAllSettings}
-				isLoading={settingsStore.fetcher.isLoading}
-			/>
-			<Button
-				variant="ghost"
-				onClick={openCreateSettingDialog}
-			>
-				<LuPlus size={24}/>
-			</Button>
-			<Table.ScrollArea
-				borderWidth="1px"
-				rounded="md"
-				height="400px"
-				minW="400px"
-				padding="4px"
-			>
-				<Table.Root interactive>
-					<Table.Body>
-						{settingsStore.settings?.map((item) => (
+			<Flex gap="1">
+				<ButtonRefresh
+					aria-label="Refresh settings"
+					variant="ghost"
+					onClick={getAllSettings}
+					isLoading={settingsStore.fetcher.isLoading}
+				/>
+				<Button
+					aria-label="Add setting"
+					variant="ghost"
+					onClick={openCreateSettingDialog}
+				>
+					<LuPlus size={24}/>
+				</Button>
+			</Flex>
+			{settingsStore.settings && settingsStore.settings.length > 0 ? (
+				<Table.ScrollArea
+					borderWidth="1px"
+					rounded="md"
+					height="400px"
+					minW="400px"
+					padding="4px"
+				>
+					<Table.Root interactive>
+						<Table.Body>
+							{settingsStore.settings.map((item) => (
 							<Table.Row
 								key={item.id}
 								height="60px"
@@ -167,7 +172,12 @@ const SettingsTable: FC = observer(() => {
 						))}
 					</Table.Body>
 				</Table.Root>
-			</Table.ScrollArea>
+				</Table.ScrollArea>
+			) : (
+				<Text color="fg.muted" textAlign="center" py="8">
+					No settings yet. Click + to add one.
+				</Text>
+			)}
 		</>
 	);
 })

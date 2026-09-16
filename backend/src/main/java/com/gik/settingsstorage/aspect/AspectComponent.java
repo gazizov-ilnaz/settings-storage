@@ -28,6 +28,6 @@ public class AspectComponent {
 
     @AfterReturning(pointcut = "execution(* com.gik.settingsstorage.service.user.UserServiceImp.*(..))", returning = "result")
     public void logAfterReturning(JoinPoint joinPoint, Object result) {
-        log.info(joinPoint.getSignature().getName() + " итог " + result.toString());
+        log.info(joinPoint.getSignature().getName() + " итог " + result);
     }
 }

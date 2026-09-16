@@ -41,28 +41,34 @@ const UserProfile: FC<IUserProfileProps> = observer((props) => {
 			>
 				<Fieldset.Root size="lg" maxW="md">
 					<Fieldset.Content>
-						<Field.Root>
-							<Field.Label>Email</Field.Label>
-							<Input
-								name="email"
-								inputMode="email"
-								defaultValue={userStore.currentUser?.email}
-							/>
-						</Field.Root>
-						<Field.Root>
-							<Field.Label>Login</Field.Label>
-							<Input
-								name="login"
-								defaultValue={userStore.currentUser?.login}
-							/>
-						</Field.Root>
-						<Field.Root>
-							<Field.Label>Role</Field.Label>
-							<Input
-								name="role"
-								defaultValue={userStore.currentUser?.role}
-							/>
-						</Field.Root>
+					<Field.Root>
+						<Field.Label>Email</Field.Label>
+						<Input
+							name="email"
+							inputMode="email"
+							defaultValue={userStore.currentUser?.email}
+							readOnly
+							opacity={0.6}
+						/>
+					</Field.Root>
+					<Field.Root>
+						<Field.Label>Login</Field.Label>
+						<Input
+							name="login"
+							defaultValue={userStore.currentUser?.login}
+							readOnly
+							opacity={0.6}
+						/>
+					</Field.Root>
+					<Field.Root>
+						<Field.Label>Role</Field.Label>
+						<Input
+							name="role"
+							defaultValue={userStore.currentUser?.role}
+							readOnly
+							opacity={0.6}
+						/>
+					</Field.Root>
 						<Field.Root>
 							<Field.Label>First Name</Field.Label>
 							<Input

@@ -4,6 +4,6 @@ import type {Setting} from "./Setting";
 export interface Application {
 	id: number;
 	name: string;
-	users?: User[];
+	user?: User;
 	settings?: Setting[];
 }

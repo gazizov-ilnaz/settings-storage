@@ -3,3 +3,4 @@ opencode.json
 .opencode
 .claude
 .agents
+.env
