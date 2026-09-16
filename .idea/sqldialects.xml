@@ -3,7 +3,5 @@
   <component name="SqlDialectMappings">
     <file url="file://$PROJECT_DIR$/.idea/queries/Query.sql" dialect="PostgreSQL" />
     <file url="file://$PROJECT_DIR$/.idea/queries/Query_1.sql" dialect="PostgreSQL" />
-    <file url="file://$PROJECT_DIR$/backend/src/main/resources/db/migration/V2__remove_user_application_and_make_one_to_many.sql" dialect="GenericSQL" />
-    <file url="file://$PROJECT_DIR$/backend/src/main/resources/db/migration/V3__make_account_id_not_null.sql" dialect="GenericSQL" />
   </component>
 </project>
