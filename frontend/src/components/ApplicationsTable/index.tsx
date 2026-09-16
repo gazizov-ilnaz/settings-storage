@@ -1,6 +1,6 @@
 import React, {type ChangeEventHandler, type FC, useCallback, useEffect} from 'react';
 import type {Application} from "@/types/Applicaton.ts";
-import {Button, createListCollection, Input, Listbox, useDialog} from "@chakra-ui/react";
+import {Button, createListCollection, Flex, Input, Listbox, Text, useDialog} from "@chakra-ui/react";
 import MenuButton from "@/components/MenuButton";
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
@@ -95,18 +95,22 @@ const ApplicationsTable: FC = observer(() => {
 			>
 				{`Delete ${applicationsStore.selectedApplication?.name}?`}
 			</CustomDialog>
-			<ButtonRefresh
-				variant="ghost"
-				onClick={getAllApplications}
-				isLoading={applicationsStore.fetcher.isLoading}
-			/>
-			<Button
-				variant="ghost"
-				onClick={() => dialogCreate.setOpen(true)}
-			>
-				<LuPlus size={24}/>
-			</Button>
-			{applicationsCollection && (
+			<Flex gap="1">
+				<ButtonRefresh
+					aria-label="Refresh applications"
+					variant="ghost"
+					onClick={getAllApplications}
+					isLoading={applicationsStore.fetcher.isLoading}
+				/>
+				<Button
+					aria-label="Add application"
+					variant="ghost"
+					onClick={() => dialogCreate.setOpen(true)}
+				>
+					<LuPlus size={24}/>
+				</Button>
+			</Flex>
+			{applicationsCollection && applicationsCollection.items.length > 0 ? (
 				<Listbox.Root
 					variant="subtle"
 					collection={applicationsCollection}
@@ -148,6 +152,10 @@ const ApplicationsTable: FC = observer(() => {
 						))}
 					</Listbox.Content>
 				</Listbox.Root>
+			) : (
+				<Text color="fg.muted" textAlign="center" py="8">
+					No applications yet. Click + to create one.
+				</Text>
 			)}
 		</>
 	);

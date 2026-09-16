@@ -1,6 +1,7 @@
 package com.gik.settingsstorage.service.user;
 
 import com.gik.settingsstorage.aspect.LogExecutionTime;
+import com.gik.settingsstorage.controller.dto.UserDto;
 import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.repository.UserRepository;
 import jakarta.persistence.EntityManager;
@@ -27,8 +28,17 @@ public class UserServiceImp implements UserService {
 
 	@Override
     @Transactional
-    public List<User> getUsers() {
-        return userRepository.findAll();
+    public List<UserDto> getUsers() {
+        return userRepository.findAll().stream()
+                .map(user -> new UserDto(
+                        user.getId(),
+                        user.getAccount().getLogin(),
+                        user.getAccount().getEmail(),
+                        user.getAccount().getRole(),
+                        user.getFirstName(),
+                        user.getLastName()
+                ))
+                .toList();
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.gik.settingsstorage.controller;
 
+import com.gik.settingsstorage.controller.dto.UserDto;
 import com.gik.settingsstorage.controller.dto.UserUpdateDto;
 import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.service.user.UserService;
@@ -24,7 +25,7 @@ public class UsersController {
 	}
 
 	@GetMapping
-	public List<User> getUsers() {
+	public List<UserDto> getUsers() {
 		log.info("get all users");
 		return userServiceInterface.getUsers();
 	}

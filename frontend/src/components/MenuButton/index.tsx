@@ -1,11 +1,9 @@
 import {LuSquarePen, LuTrash} from "react-icons/lu";
 import type {IMenuButtonProps} from "@/components/MenuButton/types.ts";
-import {Portal, Menu, Theme, IconButton} from "@chakra-ui/react";
-import {useTheme} from "next-themes";
+import {Portal, Menu, IconButton} from "@chakra-ui/react";
 import {observer} from "mobx-react-lite";
 import {Ellipsis, ChevronDown} from "lucide";
 import {MorphIcon} from "morphicons/react";
-import * as React from "react";
 import {useState} from "react";
 
 const MenuButton = observer(<T, >(props: IMenuButtonProps<T>) => {
@@ -16,7 +14,6 @@ const MenuButton = observer(<T, >(props: IMenuButtonProps<T>) => {
 		deleteItem,
 	} = props;
 
-	const {theme} = useTheme()
 	const [menuOpen, setMenuOpen] = useState(false);
 
 	const handleEdit = () => {
@@ -38,11 +35,9 @@ const MenuButton = observer(<T, >(props: IMenuButtonProps<T>) => {
 			>
 				<Menu.Trigger asChild>
 					{isVisible && (
-						// <Theme hasBackground={true} appearance={theme === "dark" ? "dark" : "light"}>
-							<IconButton variant="ghost">
+							<IconButton aria-label="Actions" variant="ghost">
 								<MorphIcon icon={menuOpen ? ChevronDown : Ellipsis}/>
 							</IconButton>
-						// </Theme>
 					)}
 				</Menu.Trigger>
 				<Portal>

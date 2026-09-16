@@ -26,12 +26,12 @@ const CustomDialog: FC<ICustomDialogProps> = observer((props) => {
 		<Dialog.RootProvider value={useDialogReturn}>
 			<Portal>
 				<Dialog.Backdrop
-					bg="rgba(72, 55, 55, 0.15)"
+					bg="blackAlpha.400"
 					backdropFilter="blur(4px)"
 				/>
 				<Dialog.Positioner>
 					<Dialog.Content
-						boxShadow="0 4px 12px rgba(72, 55, 55, 0.15)"
+						shadow="lg"
 					>
 						<Dialog.CloseTrigger asChild>
 							<CloseButton size="sm"/>
