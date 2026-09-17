@@ -2,7 +2,7 @@ import {RequestMethod} from "../types/enums/RequestMethod";
 import type {Token} from "@/types/Token.ts";
 
 const BEARER_PREFIX = 'Bearer';
-const API_BASE = import.meta.env.API_URL ?? '';
+const API_BASE = import.meta.env.VITE_API_URL ?? '';
 
 const setToken = (token: Token) => {
 	localStorage.setItem(BEARER_PREFIX, token.token);
