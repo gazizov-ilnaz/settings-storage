@@ -1,7 +1,9 @@
 opencode.json
-.playwright-cli/
+.playwright-cli
+.playwright-mcp
 .opencode
 .claude
 .agents
 .env
+.env.production
 AGENTS.md
