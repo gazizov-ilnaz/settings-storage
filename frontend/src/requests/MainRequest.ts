@@ -2,6 +2,7 @@ import {RequestMethod} from "../types/enums/RequestMethod";
 import type {Token} from "@/types/Token.ts";
 
 const BEARER_PREFIX = 'Bearer';
+const API_BASE = import.meta.env.API_URL ?? '';
 
 const setToken = (token: Token) => {
 	localStorage.setItem(BEARER_PREFIX, token.token);
@@ -29,11 +30,15 @@ const deleteToken = () => {
 
 const request = async (url: string, method: RequestMethod, data?: any) => {
 	const token = getToken();
-	const response = await fetch(url, {
+	const fullUrl = `${API_BASE ? `${API_BASE}/` : ''}${url}`;
+
+	const response = await fetch(fullUrl, {
 		method: method,
-		mode: "same-origin",
+		mode: "cors",
+		// mode: "same-origin",
 		cache: "no-cache",
-		credentials: "same-origin",
+		credentials: "omit",
+		// credentials: "same-origin",
 		referrerPolicy: "no-referrer",
 		headers: {
 			"Content-Type": "application/json",

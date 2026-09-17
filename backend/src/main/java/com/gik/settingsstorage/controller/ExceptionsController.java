@@ -24,6 +24,8 @@ public class ExceptionsController {
 			status = HttpStatus.NOT_FOUND;
 		} else if (throwable instanceof org.springframework.security.access.AccessDeniedException) {
 			status = HttpStatus.UNAUTHORIZED;
+		} else if (throwable instanceof org.springframework.security.core.userdetails.UsernameNotFoundException) {
+			status = HttpStatus.UNAUTHORIZED;
 		}
 
 		ExceptionDto responseBody = new ExceptionDto(status.value(), throwable.getMessage());
