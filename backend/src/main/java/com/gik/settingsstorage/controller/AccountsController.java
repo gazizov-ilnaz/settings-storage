@@ -21,7 +21,7 @@ public class AccountsController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<TokenDto> login(@Valid @RequestBody AccountLoginDto data) throws Exception {
+    public ResponseEntity<TokenDto> login(@Valid @RequestBody AccountLoginDto data) {
         TokenDto tokenDto = accountService.findByLoginAndPassword(data);
         return ResponseEntity.ok(tokenDto);
     }

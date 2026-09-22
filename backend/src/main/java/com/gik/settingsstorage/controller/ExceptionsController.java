@@ -2,6 +2,7 @@ package com.gik.settingsstorage.controller;
 
 import com.gik.settingsstorage.controller.dto.ExceptionDto;
 import com.gik.settingsstorage.exception.DuplicateAccountException;
+import com.gik.settingsstorage.exception.InvalidCredentialsException;
 import jakarta.persistence.EntityNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,6 +38,11 @@ public class ExceptionsController {
 	@ExceptionHandler(DuplicateAccountException.class)
 	public ResponseEntity<ExceptionDto> handleDuplicateAccount(DuplicateAccountException e) {
 		return new ResponseEntity<>(new ExceptionDto(HttpStatus.CONFLICT.value(), e.getMessage()), buildHeaders(), HttpStatus.CONFLICT);
+	}
+
+	@ExceptionHandler(InvalidCredentialsException.class)
+	public ResponseEntity<ExceptionDto> handleInvalidCredentials(InvalidCredentialsException e) {
+		return new ResponseEntity<>(new ExceptionDto(HttpStatus.UNAUTHORIZED.value(), e.getMessage()), buildHeaders(), HttpStatus.UNAUTHORIZED);
 	}
 
 	@ExceptionHandler(DataIntegrityViolationException.class)
@@ -85,6 +91,9 @@ public class ExceptionsController {
 		if (exception instanceof UsernameNotFoundException) {
 			return HttpStatus.UNAUTHORIZED;
 		}
+		if (exception instanceof InvalidCredentialsException) {
+			return HttpStatus.UNAUTHORIZED;
+		}
 		return HttpStatus.INTERNAL_SERVER_ERROR;
 	}
 
@@ -93,6 +102,7 @@ public class ExceptionsController {
 				|| exception instanceof EntityNotFoundException
 				|| exception instanceof UsernameNotFoundException
 				|| exception instanceof DuplicateAccountException
+				|| exception instanceof InvalidCredentialsException
 				|| exception instanceof AccessDeniedException;
 	}
 

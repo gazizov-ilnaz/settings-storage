@@ -8,6 +8,7 @@ import com.gik.settingsstorage.entity.Account;
 import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.enums.UserRole;
 import com.gik.settingsstorage.exception.DuplicateAccountException;
+import com.gik.settingsstorage.exception.InvalidCredentialsException;
 import com.gik.settingsstorage.repository.AccountRepository;
 import com.gik.settingsstorage.repository.UserRepository;
 import com.gik.settingsstorage.security.JwtProvider;
@@ -52,12 +53,15 @@ public class AccountServiceImp implements AccountService {
 
     @Override
     @Transactional
-    public TokenDto findByLoginAndPassword(AccountLoginDto data) throws Exception {
-        Account account = findByLogin(data.getLogin());
-        boolean passwordMatches = passwordEncoder().matches(data.getPassword(), account.getPassword());
+    public TokenDto findByLoginAndPassword(AccountLoginDto data) {
+        Account account = accountRepository.findAccountByLoginIgnoreCase(data.getLogin()).orElse(null);
 
-        if (!passwordMatches) {
-            throw new Exception("Incorrect password");
+        if (account == null) {
+            throw new InvalidCredentialsException("Invalid login or password");
+        }
+
+        if (!passwordEncoder().matches(data.getPassword(), account.getPassword())) {
+            throw new InvalidCredentialsException("Invalid login or password");
         }
 
         return new TokenDto(jwtProvider.generateToken(account.getLogin()));

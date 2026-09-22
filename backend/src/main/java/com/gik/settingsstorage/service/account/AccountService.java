@@ -11,7 +11,7 @@ public interface AccountService {
 
     Account findByLogin(String login);
 
-    TokenDto findByLoginAndPassword(AccountLoginDto data) throws Exception;
+    TokenDto findByLoginAndPassword(AccountLoginDto data);
 
     TokenDto saveAccount(AccountRegisterDto data);
 
