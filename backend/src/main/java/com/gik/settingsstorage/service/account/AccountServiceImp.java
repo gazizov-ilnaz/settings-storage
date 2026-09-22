@@ -88,7 +88,7 @@ public class AccountServiceImp implements AccountService {
     @Override
     @Transactional
     public void updateAccount(AccountUpdateDto data) {
-        isModifiableForCurrentAccountOnly(data.getId(), "You can update only your account");
+        isModifiableForCurrentAccountOnly(data.getId(), "You can update only your Account");
 
         Account account = findById(data.getId());
 

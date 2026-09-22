@@ -67,6 +67,9 @@ public class UsersController {
 	@PutMapping
 	public ResponseEntity<User> updateUser(@Valid @RequestBody UserUpdateDto data) {
 		log.info("update user");
+
+		accountService.isModifiableForCurrentAccountOnly(data.getId(), "You can update only your User");
+
 		User updatedUser = userService.updateUser(data);
 		return ResponseEntity.ok(updatedUser);
 	}
