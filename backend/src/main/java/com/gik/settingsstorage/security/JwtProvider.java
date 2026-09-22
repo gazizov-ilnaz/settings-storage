@@ -8,23 +8,23 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.Date;
 
 @Log
 @Component
 public class JwtProvider {
+    private static final long EXPIRATION_MILLIS = 30L * 24 * 60 * 60 * 1000;
+
     @Value("${spring.com.gik.security.jwt-secret}")
     private String jwtSecret;
 
     public String generateToken(String login) {
-        Date date = Date.from(LocalDate.now().plusMonths(1).atStartOfDay(ZoneId.systemDefault()).toInstant());
+        Date expiration = new Date(System.currentTimeMillis() + EXPIRATION_MILLIS);
 
         return Jwts.builder()
                 .subject(login)
                 .issuedAt(new Date())
-                .expiration(date)
+                .expiration(expiration)
                 .signWith(getSecretKey())
                 .compact();
     }

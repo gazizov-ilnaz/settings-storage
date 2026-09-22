@@ -1,17 +1,24 @@
 package com.gik.settingsstorage.service.account;
 
+import com.gik.settingsstorage.controller.dto.AccountUpdateDto;
 import com.gik.settingsstorage.entity.Account;
 
 public interface AccountService {
+    Account findById(int id);
+
     Account findByLogin(String login);
 
     Account findByLoginAndPassword(String login, String password) throws Exception;
 
+    Account saveAccount(Account account);
+
+    void updateAccount(AccountUpdateDto data);
+
+    void deleteCurrentAccount();
+
     Account getCurrentAccount();
 
-    Account saveAccount(Account account) throws Exception;
+    void isModifiableForCurrentAccountOnly(int accountId, String errorText);
 
-    void updateAccount(Account account);
-
-    void deleteAccount(int id) throws Exception;
+    void isCurrentAccountAdmin(String errorText);
 }

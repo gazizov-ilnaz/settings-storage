@@ -1,5 +1,6 @@
 package com.gik.settingsstorage.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.gik.settingsstorage.enums.UserRole;
 import jakarta.persistence.*;
@@ -30,6 +31,7 @@ public class Account implements UserDetails {
     private String login;
 
     @Column(name = "password", nullable = false)
+    @JsonIgnore
     private String password;
 
     @Column(name = "role", nullable = false)
@@ -37,7 +39,6 @@ public class Account implements UserDetails {
 
     @JsonManagedReference
     @OneToOne(mappedBy = "account")
-    @PrimaryKeyJoinColumn
     private User user;
 
     public Account() {

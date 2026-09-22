@@ -7,7 +7,7 @@ import {MorphIcon} from "morphicons/react";
 import {Eye, EyeOff} from "lucide";
 
 const UserLoginForm: FC<IUserLoginFormProps> = observer((props) => {
-	const {userStore} = useStore();
+	const {accountStore} = useStore();
 
 	const [login, setLogin] = useState<string | undefined>(undefined);
 	const [password, setPassword] = useState<string | undefined>(undefined);
@@ -26,7 +26,7 @@ const UserLoginForm: FC<IUserLoginFormProps> = observer((props) => {
 
 		if (!login || !password) return;
 
-		await userStore.loginUser(login, password);
+		await accountStore.loginUser(login, password);
 		props.onSave();
 	}
 

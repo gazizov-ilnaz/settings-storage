@@ -1,7 +1,8 @@
 
 export interface Account {
 	id: number;
+	email: string;
 	login: string;
-	name: string;
+	password: string;
 	role: string;
 }

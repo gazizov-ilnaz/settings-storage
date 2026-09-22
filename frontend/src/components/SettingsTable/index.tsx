@@ -5,7 +5,6 @@ import {Box, Button, Flex, Input, Table, Text, useDialog} from "@chakra-ui/react
 import CustomDialog from "@/components/CustomDialog";
 import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
-import type {Setting} from "@/types/Setting.ts";
 import {ButtonRefresh} from "@/components/ButtonRefresh";
 
 const SettingsTable: FC = observer(() => {
@@ -20,14 +19,14 @@ const SettingsTable: FC = observer(() => {
 	}, [settingsStore]);
 
 	useEffect(() => {
-		if (applicationsStore.selectedApplication && !applicationsStore.fetcher.isLoading) {
+		if (applicationsStore.selectedApplication && !settingsStore.fetcher.isLoading) {
 			getAllSettings();
 		}
 	}, [applicationsStore.selectedApplication]);
 
 	const openCreateSettingDialog = useCallback(async () => {
 		dialogCreate.setOpen(true);
-		settingsStore.selectSetting({} as Setting);
+		settingsStore.selectSetting({id: 0, name: '', value: ''});
 	}, [settingsStore, dialogCreate]);
 
 	const createSetting = useCallback(async () => {
@@ -74,6 +73,7 @@ const SettingsTable: FC = observer(() => {
 				<Box padding="5px 0">
 					<Input
 						name="SettingName"
+						value={settingsStore.selectedSetting?.name ?? ''}
 						placeholder="Setting name"
 						onChange={changeSettingName}
 					/>
@@ -81,6 +81,7 @@ const SettingsTable: FC = observer(() => {
 				<Box>
 					<Input
 						name="SettingValue"
+						value={settingsStore.selectedSetting?.value ?? ''}
 						placeholder="Setting value"
 						onChange={changeSettingValue}
 					/>
@@ -97,7 +98,7 @@ const SettingsTable: FC = observer(() => {
 				<Box padding="5px 0">
 					<Input
 						name="SettingName"
-						defaultValue={settingsStore.selectedSetting?.name}
+						value={settingsStore.selectedSetting?.name ?? ''}
 						placeholder="Setting name"
 						onChange={changeSettingName}
 					/>
@@ -105,7 +106,7 @@ const SettingsTable: FC = observer(() => {
 				<Box>
 					<Input
 						name="SettingValue"
-						defaultValue={settingsStore.selectedSetting?.value}
+						value={settingsStore.selectedSetting?.value ?? ''}
 						placeholder="Setting value"
 						onChange={changeSettingValue}
 					/>
@@ -137,7 +138,7 @@ const SettingsTable: FC = observer(() => {
 					<LuPlus size={24}/>
 				</Button>
 			</Flex>
-			{settingsStore.settings && settingsStore.settings.length > 0 ? (
+			{settingsStore.settings && settingsStore.settings.length > 0 && (
 				<Table.ScrollArea
 					borderWidth="1px"
 					rounded="md"
@@ -148,32 +149,33 @@ const SettingsTable: FC = observer(() => {
 					<Table.Root interactive>
 						<Table.Body>
 							{settingsStore.settings.map((item) => (
-							<Table.Row
-								key={item.id}
-								height="60px"
-							>
-								<Table.Cell>{item.name}</Table.Cell>
-								<Table.Cell>{item.value}</Table.Cell>
-								<Table.Cell textAlign="end" width={70}>
-									<MenuButton
-										item={item}
-										isVisible={true}
-										editItem={(item) => {
-											settingsStore.selectSetting(item);
-											dialogEdit.setOpen(true);
-										}}
-										deleteItem={(item) => {
-											settingsStore.selectSetting(item);
-											dialogDelete.setOpen(true);
-										}}
-									/>
-								</Table.Cell>
-							</Table.Row>
-						))}
-					</Table.Body>
-				</Table.Root>
+								<Table.Row
+									key={item.id}
+									height="60px"
+								>
+									<Table.Cell>{item.name}</Table.Cell>
+									<Table.Cell>{item.value}</Table.Cell>
+									<Table.Cell textAlign="end" width={70}>
+										<MenuButton
+											item={item}
+											isVisible={true}
+											editItem={(item) => {
+												settingsStore.selectSetting(item);
+												dialogEdit.setOpen(true);
+											}}
+											deleteItem={(item) => {
+												settingsStore.selectSetting(item);
+												dialogDelete.setOpen(true);
+											}}
+										/>
+									</Table.Cell>
+								</Table.Row>
+							))}
+						</Table.Body>
+					</Table.Root>
 				</Table.ScrollArea>
-			) : (
+			)}
+			{!settingsStore.settings && !settingsStore.fetcher.isLoading && (
 				<Text color="fg.muted" textAlign="center" py="8">
 					No settings yet. Click + to add one.
 				</Text>

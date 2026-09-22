@@ -36,9 +36,9 @@ public class User {
     public User() {
     }
 
-    public User(Account account) {
-        this.firstName = account.getLogin();
-        this.lastName = account.getLogin();
+    public User(String firstName, String lastName, Account account) {
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.account = new Account(
                 account.getId(),
                 account.getEmail(),

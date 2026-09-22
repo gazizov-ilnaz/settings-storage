@@ -14,13 +14,13 @@ export const useZoomShortcuts = () => {
 
 			if (key === "=" || key === "+") {
 				event.preventDefault();
-				invoke("zoom_in");
+				invoke("zoom_in").catch(() => {});
 			} else if (key === "-") {
 				event.preventDefault();
-				invoke("zoom_out");
+				invoke("zoom_out").catch(() => {});
 			} else if (key === "0") {
 				event.preventDefault();
-				invoke("zoom_reset");
+				invoke("zoom_reset").catch(() => {});
 			}
 		};
 

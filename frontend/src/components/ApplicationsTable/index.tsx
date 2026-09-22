@@ -66,6 +66,7 @@ const ApplicationsTable: FC = observer(() => {
 			>
 				<Input
 					name="ApplicationName"
+					value={applicationsStore.newApplicationName}
 					placeholder="Application name"
 					onChange={changeApplicationName}
 				/>
@@ -79,7 +80,7 @@ const ApplicationsTable: FC = observer(() => {
 				}}
 			>
 				<Input
-					defaultValue={applicationsStore.selectedApplication?.name}
+					value={applicationsStore.newApplicationName}
 					placeholder="Application name"
 					onChange={changeApplicationName}
 				/>
@@ -105,7 +106,10 @@ const ApplicationsTable: FC = observer(() => {
 				<Button
 					aria-label="Add application"
 					variant="ghost"
-					onClick={() => dialogCreate.setOpen(true)}
+					onClick={() => {
+						applicationsStore.setNewApplicationName('');
+						dialogCreate.setOpen(true);
+					}}
 				>
 					<LuPlus size={24}/>
 				</Button>
@@ -142,6 +146,7 @@ const ApplicationsTable: FC = observer(() => {
 									item={item.application}
 									isVisible={item.application.id === applicationsStore.selectedApplication?.id}
 									editItem={() => {
+										applicationsStore.setNewApplicationName(applicationsStore.selectedApplication?.name ?? '');
 										dialogEdit.setOpen(true);
 									}}
 									deleteItem={() => {

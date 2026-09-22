@@ -1,4 +1,4 @@
-import React, {type ChangeEventHandler, type FC, useState} from "react";
+import React, {type ChangeEventHandler, type FC, useEffect, useState} from "react";
 import {Field, Fieldset, Input} from "@chakra-ui/react";
 import CustomDialog from "@/components/CustomDialog";
 import type {IUserProfileProps} from "@/components/ProfileCard/UserProfile/types.ts";
@@ -10,6 +10,13 @@ const UserProfile: FC<IUserProfileProps> = observer((props) => {
 
 	const [newFirstName, setNewFirstName] = useState<string>('');
 	const [newLastName, setNewLastName] = useState<string>('');
+
+	useEffect(() => {
+		if (props.userProfileDialog.open && userStore.currentUser) {
+			setNewFirstName(userStore.currentUser.firstName ?? '');
+			setNewLastName(userStore.currentUser.lastName ?? '');
+		}
+	}, [props.userProfileDialog.open, userStore.currentUser]);
 
 	const changeFirstName: ChangeEventHandler<HTMLInputElement> = (e) => {
 		setNewFirstName(e.target.value);
@@ -46,7 +53,7 @@ const UserProfile: FC<IUserProfileProps> = observer((props) => {
 						<Input
 							name="email"
 							inputMode="email"
-							defaultValue={userStore.currentUser?.email}
+							value={userStore.currentUser?.email ?? ''}
 							readOnly
 							opacity={0.6}
 						/>
@@ -55,7 +62,7 @@ const UserProfile: FC<IUserProfileProps> = observer((props) => {
 						<Field.Label>Login</Field.Label>
 						<Input
 							name="login"
-							defaultValue={userStore.currentUser?.login}
+							value={userStore.currentUser?.login ?? ''}
 							readOnly
 							opacity={0.6}
 						/>
@@ -64,7 +71,7 @@ const UserProfile: FC<IUserProfileProps> = observer((props) => {
 						<Field.Label>Role</Field.Label>
 						<Input
 							name="role"
-							defaultValue={userStore.currentUser?.role}
+							value={userStore.currentUser?.role ?? ''}
 							readOnly
 							opacity={0.6}
 						/>
@@ -73,7 +80,7 @@ const UserProfile: FC<IUserProfileProps> = observer((props) => {
 							<Field.Label>First Name</Field.Label>
 							<Input
 								name="firstName"
-								defaultValue={userStore.currentUser?.firstName}
+								value={newFirstName}
 								onChange={changeFirstName}
 							/>
 						</Field.Root>
@@ -81,7 +88,7 @@ const UserProfile: FC<IUserProfileProps> = observer((props) => {
 							<Field.Label>Last Name</Field.Label>
 							<Input
 								name="lastName"
-								defaultValue={userStore.currentUser?.lastName}
+								value={newLastName}
 								onChange={changeLastName}
 							/>
 						</Field.Root>

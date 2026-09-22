@@ -12,22 +12,21 @@ export class Fetcher {
 		});
 	}
 
-	async executeAsync<T>(fn: () => Promise<T>): Promise<T | void | null> {
+	async executeAsync<T>(fn: () => Promise<T>): Promise<T> {
 		try {
 			runInAction(() => {
 				this.isLoading = true;
 			});
 
-			const result = await fn();
-
-			return result;
-		} catch (error: any) {
+			return await fn();
+		} catch (error) {
 			runInAction(() => {
 				this.isLoading = false;
-				this.rootStore.errorStore.setError(error.message, error.code);
+				const err = error as Error & { code?: string };
+				this.rootStore.errorStore.setError(err.message, err.code);
 			});
 
-			return null;
+			throw error;
 		} finally {
 			runInAction(() => {
 				this.isLoading = false;

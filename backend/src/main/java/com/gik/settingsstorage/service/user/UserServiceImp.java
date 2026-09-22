@@ -2,10 +2,10 @@ package com.gik.settingsstorage.service.user;
 
 import com.gik.settingsstorage.aspect.LogExecutionTime;
 import com.gik.settingsstorage.controller.dto.UserDto;
+import com.gik.settingsstorage.controller.dto.UserUpdateDto;
 import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.repository.UserRepository;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -64,19 +64,21 @@ public class UserServiceImp implements UserService {
 
     @Override
     @Transactional
-    public User updateUser(User user) {
-        userRepository.save(user);
-        return getById(user.getId());
+    public User updateUser(UserUpdateDto data) {
+        User user = getById(data.getId());
+
+        user.setFirstName(data.getFirstName());
+        user.setLastName(data.getLastName());
+
+		return userRepository.saveAndFlush(user);
     }
 
     @Override
     @Transactional
     public void deleteUser(int id) {
-        if (!userRepository.existsById(id)) {
-            throw new EntityNotFoundException("User with id=" + id + " not found.");
-        }
+        User user = getById(id);
 
-        userRepository.deleteById(id);
+        userRepository.delete(user);
     }
 
 }

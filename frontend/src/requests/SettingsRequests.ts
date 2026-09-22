@@ -5,15 +5,15 @@ import type {Setting} from "@/types/Setting.ts";
 const SETTINGS_API = "api/settings";
 
 const getAllSettings = async (applicationId: number): Promise<Setting[]> => {
-	return await request(`${SETTINGS_API}/all/${applicationId}`, RequestMethod.GET);
+	return await request<Setting[]>(`${SETTINGS_API}/all/${applicationId}`, RequestMethod.GET);
 }
 
 const getSetting = async (id: number): Promise<Setting> => {
-	return await request(`${SETTINGS_API}/${id}`, RequestMethod.GET);
+	return await request<Setting>(`${SETTINGS_API}/${id}`, RequestMethod.GET);
 }
 
 const createSetting = async (applicationId: number, name: string, value: string): Promise<void> => {
-	return await request(`${SETTINGS_API}`, RequestMethod.POST, {
+	return await request<void>(`${SETTINGS_API}`, RequestMethod.POST, {
 		applicationId,
 		name,
 		value
@@ -21,7 +21,7 @@ const createSetting = async (applicationId: number, name: string, value: string)
 }
 
 const updateSetting = async (setting: Setting): Promise<void> => {
-	return await request(`${SETTINGS_API}`, RequestMethod.PUT, {
+	return await request<void>(`${SETTINGS_API}`, RequestMethod.PUT, {
 		id: setting.id,
 		name: setting.name,
 		value: setting.value
@@ -29,7 +29,7 @@ const updateSetting = async (setting: Setting): Promise<void> => {
 }
 
 const deleteSetting = async (id: number): Promise<void> => {
-	return await request(`${SETTINGS_API}/${id}`, RequestMethod.DELETE);
+	return await request<void>(`${SETTINGS_API}/${id}`, RequestMethod.DELETE);
 }
 
 export {

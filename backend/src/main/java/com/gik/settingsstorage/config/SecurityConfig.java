@@ -38,8 +38,7 @@ public class SecurityConfig {
                 "http://localhost:*",
                 "https://localhost:*",
                 "tauri://localhost",
-                "http://tauri.localhost",
-                "https://*"
+                "http://tauri.localhost"
         ));
         configuration.setAllowedMethods(List.of(
                 HttpMethod.GET.name(),

@@ -1,6 +1,7 @@
 package com.gik.settingsstorage.service.user;
 
 import com.gik.settingsstorage.controller.dto.UserDto;
+import com.gik.settingsstorage.controller.dto.UserUpdateDto;
 import com.gik.settingsstorage.entity.User;
 
 import java.util.List;
@@ -14,7 +15,7 @@ public interface UserService {
 
      void saveUser(User user);
 
-     User updateUser(User data);
+     User updateUser(UserUpdateDto data);
 
      void deleteUser(int id);
 }
