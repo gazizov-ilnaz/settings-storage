@@ -33,7 +33,6 @@ public class UsersController {
 	public ResponseEntity<List<UserDto>> getUsers() {
 		log.info("get all users");
 		List<UserDto> users = userService.getUsers();
-
 		return ResponseEntity.ok(users);
 	}
 
@@ -41,7 +40,6 @@ public class UsersController {
 	public ResponseEntity<UserDto> getById(@PathVariable int id) {
 		log.info("get user by id");
 		UserDto userDto = userService.getUserDtoById(id);
-
 		return ResponseEntity.ok(userDto);
 	}
 
@@ -49,7 +47,6 @@ public class UsersController {
 	public ResponseEntity<UserDto> getByName(@RequestParam(name = "name") String name) {
 		log.info("get user by name");
 		UserDto userDto = userService.getUserDtoByName(name);
-
 		return ResponseEntity.ok(userDto);
 	}
 
@@ -57,7 +54,6 @@ public class UsersController {
 	public ResponseEntity<Void> updateUser(@Valid @RequestBody UserUpdateDto data) {
 		log.info("update user");
 		userService.updateUser(data);
-
 		return ResponseEntity.noContent().build();
 	}
 
@@ -65,7 +61,6 @@ public class UsersController {
 	public ResponseEntity<Void> deleteUser(@PathVariable int id) {
 		log.info("delete user");
 		userService.deleteUser(id);
-
 		return ResponseEntity.noContent().build();
 	}
 }

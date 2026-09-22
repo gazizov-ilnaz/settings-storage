@@ -1,15 +1,18 @@
 package com.gik.settingsstorage.service.account;
 
+import com.gik.settingsstorage.controller.dto.AccountLoginDto;
+import com.gik.settingsstorage.controller.dto.AccountRegisterDto;
 import com.gik.settingsstorage.controller.dto.AccountUpdateDto;
+import com.gik.settingsstorage.controller.dto.TokenDto;
 import com.gik.settingsstorage.entity.Account;
 import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.enums.UserRole;
 import com.gik.settingsstorage.exception.DuplicateAccountException;
 import com.gik.settingsstorage.repository.AccountRepository;
 import com.gik.settingsstorage.repository.UserRepository;
+import com.gik.settingsstorage.security.JwtProvider;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -23,12 +26,14 @@ import org.springframework.transaction.annotation.Transactional;
 public class AccountServiceImp implements AccountService {
     private final AccountRepository accountRepository;
     private final UserRepository userRepository;
+    private final JwtProvider jwtProvider;
 
     @Autowired
-    public AccountServiceImp(AccountRepository accountRepository, UserRepository userRepository) {
+    public AccountServiceImp(AccountRepository accountRepository, UserRepository userRepository, JwtProvider jwtProvider) {
         this.accountRepository = accountRepository;
 		this.userRepository = userRepository;
-    }
+		this.jwtProvider = jwtProvider;
+	}
 
     @Override
     @Transactional
@@ -47,42 +52,44 @@ public class AccountServiceImp implements AccountService {
 
     @Override
     @Transactional
-    public Account findByLoginAndPassword(String login, String password) throws Exception {
-        Account account = findByLogin(login);
-        boolean passwordMatches = passwordEncoder().matches(password, account.getPassword());
+    public TokenDto findByLoginAndPassword(AccountLoginDto data) throws Exception {
+        Account account = findByLogin(data.getLogin());
+        boolean passwordMatches = passwordEncoder().matches(data.getPassword(), account.getPassword());
 
         if (!passwordMatches) {
             throw new Exception("Incorrect password");
         }
 
-        return account;
+        return new TokenDto(jwtProvider.generateToken(account.getLogin()));
     }
 
     @Override
     @Transactional
-    public Account saveAccount(Account account) {
-        if (accountRepository.existsAccountByLoginIgnoreCase(account.getLogin())) {
+    public TokenDto saveAccount(AccountRegisterDto data) {
+        if (accountRepository.existsAccountByLoginIgnoreCase(data.getLogin())) {
             throw new DuplicateAccountException("Login already used");
         }
 
-        if (accountRepository.existsAccountByEmailIgnoreCase(account.getEmail())) {
+        if (accountRepository.existsAccountByEmailIgnoreCase(data.getEmail())) {
             throw new DuplicateAccountException("Email already used");
         }
 
-        String password = account.getPassword();
-        account.setPassword(passwordEncoder().encode(password));
+        Account account = new Account(
+                data.getEmail(),
+                data.getLogin(),
+                passwordEncoder().encode(data.getPassword()),
+                UserRole.USER
+        );
 
-        try {
-            Account savedAccount = accountRepository.saveAndFlush(account);
-            userRepository.save(new User(
-                    savedAccount.getLogin(),
-                    savedAccount.getLogin(),
-                    savedAccount
-            ));
-            return savedAccount;
-        } catch (DataIntegrityViolationException e) {
-            throw new DuplicateAccountException("Login or email already used");
-        }
+        Account savedAccount = accountRepository.saveAndFlush(account);
+
+        userRepository.save(new User(
+                savedAccount.getLogin(),
+                savedAccount.getLogin(),
+                savedAccount
+        ));
+
+		return new TokenDto(jwtProvider.generateToken(savedAccount.getLogin()));
     }
 
     @Override

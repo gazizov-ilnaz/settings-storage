@@ -1,6 +1,9 @@
 package com.gik.settingsstorage.service.account;
 
+import com.gik.settingsstorage.controller.dto.AccountLoginDto;
+import com.gik.settingsstorage.controller.dto.AccountRegisterDto;
 import com.gik.settingsstorage.controller.dto.AccountUpdateDto;
+import com.gik.settingsstorage.controller.dto.TokenDto;
 import com.gik.settingsstorage.entity.Account;
 
 public interface AccountService {
@@ -8,9 +11,9 @@ public interface AccountService {
 
     Account findByLogin(String login);
 
-    Account findByLoginAndPassword(String login, String password) throws Exception;
+    TokenDto findByLoginAndPassword(AccountLoginDto data) throws Exception;
 
-    Account saveAccount(Account account);
+    TokenDto saveAccount(AccountRegisterDto data);
 
     void updateAccount(AccountUpdateDto data);
 
