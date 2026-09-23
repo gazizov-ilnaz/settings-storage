@@ -23,6 +23,6 @@ public class AccountUpdateDto {
     @Size(min = 2, max = 255, message = "Password must be between 2 and 255 characters")
     private String password;
 
-    @NotBlank(message = "Role is required")
+    @NotNull(message = "Role is required")
     private UserRole role;
 }
