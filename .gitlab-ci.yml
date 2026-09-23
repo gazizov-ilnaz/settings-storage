@@ -78,6 +78,7 @@ deploy-to-vps:
   tags:
     - vps-deploy
   script:
+    - cp docker-compose.yml "$DEPLOY_PATH/docker-compose.yml"
     - git config --global --add safe.directory "$DEPLOY_PATH" || true
     - cd "$DEPLOY_PATH"
     - git fetch origin master && git reset --hard origin/master
