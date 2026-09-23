@@ -1,12 +1,20 @@
 package com.gik.settingsstorage.service.account;
 
+import com.gik.settingsstorage.controller.dto.AccountLoginDto;
+import com.gik.settingsstorage.controller.dto.AccountRegisterDto;
+import com.gik.settingsstorage.controller.dto.AccountUpdateDto;
+import com.gik.settingsstorage.controller.dto.TokenDto;
 import com.gik.settingsstorage.entity.Account;
 import com.gik.settingsstorage.entity.User;
 import com.gik.settingsstorage.enums.UserRole;
+import com.gik.settingsstorage.exception.DuplicateAccountException;
+import com.gik.settingsstorage.exception.InvalidCredentialsException;
 import com.gik.settingsstorage.repository.AccountRepository;
-import com.gik.settingsstorage.service.user.UserService;
+import com.gik.settingsstorage.repository.UserRepository;
+import com.gik.settingsstorage.security.JwtProvider;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -15,17 +23,24 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Objects;
-
 @Service
 public class AccountServiceImp implements AccountService {
     private final AccountRepository accountRepository;
-    private final UserService userService;
+    private final UserRepository userRepository;
+    private final JwtProvider jwtProvider;
 
     @Autowired
-    public AccountServiceImp(AccountRepository accountRepository, UserService userService) {
+    public AccountServiceImp(AccountRepository accountRepository, UserRepository userRepository, JwtProvider jwtProvider) {
         this.accountRepository = accountRepository;
-        this.userService = userService;
+		this.userRepository = userRepository;
+		this.jwtProvider = jwtProvider;
+	}
+
+    @Override
+    @Transactional
+    public Account findById(int id) {
+        return accountRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Account not found"));
     }
 
     @Override
@@ -38,12 +53,80 @@ public class AccountServiceImp implements AccountService {
 
     @Override
     @Transactional
-    public Account findByLoginAndPassword(String login, String password) throws Exception {
-        Account account = findByLogin(login);
-        boolean passwordMatches = passwordEncoder().matches(password, account.getPassword());
+    public TokenDto findByLoginAndPassword(AccountLoginDto data) {
+        Account account = accountRepository.findAccountByLoginIgnoreCase(data.getLogin()).orElse(null);
 
-        if (!passwordMatches) {
-            throw new Exception("Incorrect password");
+        if (account == null) {
+            throw new InvalidCredentialsException("Invalid login or password");
+        }
+
+        if (!passwordEncoder().matches(data.getPassword(), account.getPassword())) {
+            throw new InvalidCredentialsException("Invalid login or password");
+        }
+
+        return new TokenDto(jwtProvider.generateToken(account.getLogin()));
+    }
+
+    @Override
+    @Transactional
+    public TokenDto saveAccount(AccountRegisterDto data) {
+        if (accountRepository.existsAccountByLoginIgnoreCase(data.getLogin())) {
+            throw new DuplicateAccountException("Login already used");
+        }
+
+        if (accountRepository.existsAccountByEmailIgnoreCase(data.getEmail())) {
+            throw new DuplicateAccountException("Email already used");
+        }
+
+        Account account = new Account(
+                data.getEmail(),
+                data.getLogin(),
+                passwordEncoder().encode(data.getPassword()),
+                UserRole.USER
+        );
+
+        Account savedAccount = accountRepository.saveAndFlush(account);
+
+        userRepository.save(new User(
+                savedAccount.getLogin(),
+                savedAccount.getLogin(),
+                savedAccount
+        ));
+
+		return new TokenDto(jwtProvider.generateToken(savedAccount.getLogin()));
+    }
+
+    @Override
+    @Transactional
+    public void updateAccount(AccountUpdateDto data) {
+        isModifiableForCurrentAccountOnly(data.getId(), "You can update only your Account");
+
+        Account account = findById(data.getId());
+
+        account.setEmail(data.getEmail());
+        account.setLogin(data.getLogin());
+        account.setPassword(passwordEncoder().encode(data.getPassword()));
+
+        accountRepository.save(account);
+    }
+
+    @Override
+    @Transactional
+    public void deleteCurrentAccount() {
+        Account currentAccount = getCurrentAccount();
+        Account account = findById(currentAccount.getId());
+
+        userRepository.delete(account.getUser());
+        accountRepository.delete(account);
+    }
+
+    @Override
+    @Transactional
+    public Account getCurrentAccount() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !(authentication.getPrincipal() instanceof Account account)) {
+            throw new AccessDeniedException("No authenticated account");
         }
 
         return account;
@@ -51,63 +134,21 @@ public class AccountServiceImp implements AccountService {
 
     @Override
     @Transactional
-    public Account getCurrentAccount() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        return (Account) Objects.requireNonNull(authentication).getPrincipal();
-    }
-
-    @Override
-    @Transactional
-    public Account saveAccount(Account account) throws Exception {
-        if (accountRepository.existsAccountByLogin(account.getLogin())) {
-           throw new Exception("Login already used");
-        }
-
-        if (accountRepository.existsAccountByEmail(account.getEmail())) {
-            throw new Exception("Email already used");
-        }
-
-        String password = account.getPassword();
-        String newPassword = passwordEncoder().encode(password);
-
-        account.setPassword(newPassword);
-        accountRepository.save(account);
-
-        Account newAccount = findByLogin(account.getLogin());
-        User user = new User(newAccount);
-        userService.saveUser(user);
-
-        return newAccount;
-    }
-
-    @Override
-    @Transactional
-    public void updateAccount(Account account) {
-        String password = account.getPassword();
-        String newPassword = passwordEncoder().encode(password);
-
-        account.setPassword(newPassword);
-        accountRepository.save(account);
-
-        Account findedAccount = findByLogin(account.getLogin());
-        userService.saveUser(new User(findedAccount));
-    }
-
-    @Override
-    @Transactional
-    public void deleteAccount(int id) throws Exception {
+    public void isModifiableForCurrentAccountOnly(int accountId, String errorText) {
         Account currentAccount = getCurrentAccount();
 
-        if (currentAccount.getRole() != UserRole.ADMIN){
-            throw new Exception("Only users with ADMIN role have right to delete users");
+        if (accountId != currentAccount.getId()) {
+            throw new AccessDeniedException(errorText.isEmpty() ? "You cannot modify data" : errorText);
         }
+    }
 
-        if (!accountRepository.existsById(id)) {
-            throw new EntityNotFoundException("Account with id=" + id + " not found.");
+    @Transactional
+    public void isCurrentAccountAdmin(String errorText) {
+        Account currentAccount = getCurrentAccount();
+
+        if (currentAccount.getRole() != UserRole.ADMIN) {
+            throw new AccessDeniedException(errorText.isEmpty() ? "You cannot modify data" : errorText);
         }
-
-        userService.deleteUser(id);
-        accountRepository.deleteById(id);
     }
 
     private PasswordEncoder passwordEncoder() {

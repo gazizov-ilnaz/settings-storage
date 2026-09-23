@@ -7,8 +7,11 @@ import ProfileCard from "@/components/ProfileCard";
 import React from "react";
 import {StoreProvider} from "@/stores/provider.tsx";
 import {Error} from "@/components/Error";
+import {useZoomShortcuts} from "@/hooks/useZoomShortcuts.ts";
 
 const App = () => {
+	useZoomShortcuts();
+
 	return (
 		<StoreProvider>
 			<Provider>

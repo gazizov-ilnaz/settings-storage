@@ -10,8 +10,8 @@ import java.util.Optional;
 public interface AccountRepository extends JpaRepository<Account, Integer> {
     Optional<Account> findAccountByLoginIgnoreCase(String login);
 
-    boolean existsAccountByLogin(String login);
+    boolean existsAccountByLoginIgnoreCase(String login);
 
-    boolean existsAccountByEmail(String email);
+    boolean existsAccountByEmailIgnoreCase(String email);
 }
 

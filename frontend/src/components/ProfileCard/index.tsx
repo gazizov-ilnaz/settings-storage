@@ -6,6 +6,7 @@ import {observer} from "mobx-react-lite";
 import {useStore} from "@/stores/rootStore.ts";
 import LoginRegistrationDialog from "@/components/ProfileCard/LoginRegistrationDialog";
 import {ColorModeButton} from "@/chakraUI/color-mode.tsx";
+import {getToken} from "@/requests/MainRequest.ts";
 
 const colorPalette = ["blue", "purple", "green", "orange"];
 
@@ -15,14 +16,14 @@ const colorOfAvatar = (name: string) => {
 }
 
 const ProfileCard = observer(() => {
-	const {userStore} = useStore();
+	const {userStore, accountStore} = useStore();
 
 	const getCurrentUser = useCallback(async () => {
 		await userStore.getCurrentUser();
 	}, [userStore]);
 
 	useEffect(() => {
-		if (!userStore.fetcher.isLoading) {
+		if (getToken() && !userStore.fetcher.isLoading) {
 			getCurrentUser();
 		}
 	}, []);
@@ -82,7 +83,7 @@ const ProfileCard = observer(() => {
 									<Menu.Item
 										value="logout"
 										onClick={async () => {
-											await userStore.logoutUser();
+											await accountStore.logoutUser();
 										}}
 									>
 										<LuLogOut/>

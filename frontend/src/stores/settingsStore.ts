@@ -37,8 +37,10 @@ export class SettingsStore {
 		});
 
 		runInAction(() => {
-			if (settings) {
+			if (settings && settings.length > 0) {
 				this.settings = settings;
+			} else {
+				this.settings = undefined;
 			}
 		});
 	}

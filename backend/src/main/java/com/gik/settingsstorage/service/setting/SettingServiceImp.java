@@ -5,8 +5,8 @@ import com.gik.settingsstorage.controller.dto.SettingUpdateDto;
 import com.gik.settingsstorage.entity.Application;
 import com.gik.settingsstorage.entity.Setting;
 import com.gik.settingsstorage.repository.SettingsRepository;
+import com.gik.settingsstorage.service.account.AccountService;
 import com.gik.settingsstorage.service.application.ApplicationService;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,24 +17,38 @@ import java.util.List;
 public class SettingServiceImp implements SettingService {
 	private final SettingsRepository settingsRepository;
 	private final ApplicationService applicationService;
+	private final AccountService accountService;
 
 	@Autowired
-	public SettingServiceImp(SettingsRepository settingsRepository, ApplicationService applicationService) {
+	public SettingServiceImp(
+			SettingsRepository settingsRepository,
+			ApplicationService applicationService,
+			AccountService accountService
+	) {
 		this.settingsRepository = settingsRepository;
 		this.applicationService = applicationService;
+		this.accountService = accountService;
 	}
 
 	@Override
+	@Transactional
 	public List<Setting> getAllSettings(int applicationId) {
-		return settingsRepository.getSettingsByApplicationId(applicationId)
-				.orElseThrow(() -> new IllegalArgumentException("Settings not found"));
+		Application application = applicationService.getApplication(applicationId);
+		return settingsRepository.getSettingsByApplicationId(application.getId());
 	}
 
 	@Override
 	@Transactional
 	public Setting getSetting(int id) {
-		return settingsRepository.getSettingById(id)
+		Setting setting = settingsRepository.getSettingById(id)
 				.orElseThrow(() -> new IllegalArgumentException("Setting not found"));
+
+		accountService.isModifiableForCurrentAccountOnly(
+				setting.getApplication().getUser().getId(),
+				"Setting does not belong to current user"
+		);
+
+		return setting;
 	}
 
 	@Override
@@ -61,10 +75,7 @@ public class SettingServiceImp implements SettingService {
 	@Override
 	@Transactional
 	public void deleteSetting(int id) {
-		if (!settingsRepository.existsById(id)) {
-			throw new EntityNotFoundException("Settings with id=" + id + " not found.");
-		}
-
-		settingsRepository.deleteById(id);
+		Setting setting = getSetting(id);
+		settingsRepository.delete(setting);
 	}
 }

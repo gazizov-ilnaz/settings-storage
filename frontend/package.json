@@ -6,13 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:tauri": "tsc -b && vite build --mode tauri",
     "lint": "eslint .",
     "preview": "vite preview",
-    "tauri": "tauri build"
+    "tauri": "tauri"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.36.1",
     "@emotion/react": "^11.14.0",
+    "@tauri-apps/api": "^2.11.1",
     "lucide": "^1.33.0",
     "mobx": "^7.0.3",
     "mobx-react-lite": "^5.0.3",

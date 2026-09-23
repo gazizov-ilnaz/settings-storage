@@ -14,6 +14,6 @@ export interface ICustomDialogProps {
 interface ISaveButtonParms {
 	variant?:  "solid" | "subtle" | "surface" | "outline" | "ghost" | "plain";
 	colorPalette?: string,
-	onClick: () => void;
+	onClick: () => Promise<void>;
 	text?: string;
 }

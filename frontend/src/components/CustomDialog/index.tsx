@@ -1,6 +1,7 @@
 import {Button, CloseButton, Dialog, Portal, Text} from "@chakra-ui/react"
 import type {ICustomDialogProps} from "@/components/CustomDialog/types.ts";
 import type {FC} from "react";
+import {useState} from "react";
 import {observer} from "mobx-react-lite";
 
 const CustomDialog: FC<ICustomDialogProps> = observer((props) => {
@@ -14,12 +15,21 @@ const CustomDialog: FC<ICustomDialogProps> = observer((props) => {
 		noFooter,
 	} = props;
 
-	const handleClick = () => {
-		if (saveButtonParms?.onClick) {
-			saveButtonParms.onClick();
-		}
+	const [isSaving, setIsSaving] = useState(false);
 
-		useDialogReturn.setOpen(false);
+	const handleClick = async () => {
+		if (isSaving) return;
+
+		setIsSaving(true);
+
+		try {
+			if (saveButtonParms?.onClick) {
+				await saveButtonParms.onClick();
+			}
+		} finally {
+			setIsSaving(false);
+			useDialogReturn.setOpen(false);
+		}
 	}
 
 	return (
@@ -62,6 +72,7 @@ const CustomDialog: FC<ICustomDialogProps> = observer((props) => {
 										variant={saveButtonParms?.variant ? saveButtonParms?.variant : "solid"}
 										colorPalette={saveButtonParms?.colorPalette ? saveButtonParms?.colorPalette : "blue"}
 										onClick={handleClick}
+										disabled={isSaving}
 									>
 										<Text>{saveButtonParms?.text ? saveButtonParms.text : "Save"}</Text>
 									</Button>

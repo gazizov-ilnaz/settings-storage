@@ -1,6 +1,5 @@
 import {makeAutoObservable, runInAction} from "mobx";
 import type {User} from "@/types/User.ts";
-import * as accountsRequests from "@/requests/AccountsRequests.ts";
 import * as usersRequests from "@/requests/UsersRequests.ts";
 import {RootStore} from "@/stores/rootStore.ts";
 import {Fetcher} from "@/stores/fetcher.ts";
@@ -37,7 +36,7 @@ export class AdministrationStore {
 		const userId = this.selectedUser.id;
 
 		await this.fetcher.executeAsync(() => {
-			return accountsRequests.deleteUser(userId);
+			return usersRequests.deleteUser(userId);
 		});
 
 		runInAction(() => {

@@ -9,7 +9,7 @@ import java.util.Optional;
 
 @Repository
 public interface SettingsRepository extends JpaRepository<Setting, Integer> {
-    Optional<List<Setting>> getSettingsByApplicationId(int applicationId);
+    List<Setting> getSettingsByApplicationId(int applicationId);
 
     Optional<Setting> getSettingById(int id);
 }

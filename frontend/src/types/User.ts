@@ -1,13 +1,10 @@
-import type {Application} from "./Applicaton";
-import type {Account} from "@/types/Account.ts";
+import type {UserRole} from "@/types/enums/UserRole.ts";
 
 export interface User {
 	id: number;
 	login: string;
 	email: string;
-	role: string;
+	role: UserRole;
 	firstName: string;
 	lastName: string;
-	application: Application;
-	account: Account
 }

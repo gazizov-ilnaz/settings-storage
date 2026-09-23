@@ -7,7 +7,7 @@ import {MorphIcon} from "morphicons/react";
 import {EyeOff, Eye} from "lucide";
 
 const UserRegistrationForm: FC<IUserRegistrationFormProps> = observer((props) => {
-	const {userStore} = useStore();
+	const {accountStore} = useStore();
 
 	const [email, setEmail] = useState<string | undefined>(undefined);
 	const [login, setLogin] = useState<string | undefined>(undefined);
@@ -31,7 +31,7 @@ const UserRegistrationForm: FC<IUserRegistrationFormProps> = observer((props) =>
 
 		if (!email || !login || !password) return;
 
-		await userStore.registerUser(email, login, password);
+		await accountStore.registerUser(email, login, password);
 		props.onSave();
 	}
 
@@ -76,8 +76,8 @@ const UserRegistrationForm: FC<IUserRegistrationFormProps> = observer((props) =>
 							<Input
 								name="Password"
 								type={showPassword ? "text" : "password"}
-								placeholder="Minimum 6 characters"
-								minLength={6}
+								placeholder="Minimum 2 characters"
+								minLength={2}
 								onChange={changePassword}
 							/>
 						</InputGroup>
