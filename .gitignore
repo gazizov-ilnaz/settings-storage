@@ -6,5 +6,7 @@ opencode.json
 .agents
 .env
 .env.production
+.env.tauri
 AGENTS.md
 thoughts
+skills-lock.json

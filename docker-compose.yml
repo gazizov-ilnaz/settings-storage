@@ -4,9 +4,9 @@
       container_name: 'my_docker_postgres'
       restart: 'always'
       environment:
-       POSTGRES_DB: 'docker_postgres'
-       POSTGRES_USER: 'docker_postgres_user'
-       POSTGRES_PASSWORD: 'gtx1080'
+       POSTGRES_DB: ${POSTGRES_DB}
+       POSTGRES_USER: ${POSTGRES_USER}
+       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       ports:
         - "5430:5432"
       volumes:
@@ -19,9 +19,11 @@
       ports:
         - "8080:8080"
       environment:
-        SPRING_DATASOURCE_URL: 'jdbc:postgresql://postgres:5432/docker_postgres'
-        SPRING_DATASOURCE_USERNAME: 'docker_postgres_user'
-        SPRING_DATASOURCE_PASSWORD: 'gtx1080'
+        JWT_SECRET: ${JWT_SECRET}
+
+        SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+        SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+        SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
 
         SPRING_JPA_SHOW_SQL: 'false'
         SPRING_JPA_HIBERNATE_DDL_AUTO: 'validate'
