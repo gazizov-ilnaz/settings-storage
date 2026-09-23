@@ -33,7 +33,7 @@ const App = () => {
 							</Tabs.Trigger>
 							<Tabs.Trigger value="Administration">
 								<LuUserRoundCog size={18}/>
-								Administration!
+								Administration
 							</Tabs.Trigger>
 							<Tabs.Indicator />
 							<Flex width="50%" justify="flex-end">
