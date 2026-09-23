@@ -1,60 +1,91 @@
 stages:
+  - test
   - build
   - deploy
 
 variables:
-  BACKEND_IMAGE: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_REF_SLUG
-  FRONTEND_IMAGE: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_REF_SLUG
+  BACKEND_IMAGE: $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_SHORT_SHA
+  FRONTEND_IMAGE: $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_SHORT_SHA
+  DEPLOY_PATH: /var/www/settings-storage
+  DOCKER_OPTS: "--mtu=1300"
+
+# ============ TEST ============
+
+backend-test:
+  stage: test
+  image: eclipse-temurin:17-jdk-alpine
+  script:
+    - cd backend
+    - chmod +x ./mvnw
+    - ./mvnw -q verify
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+      changes:
+        - backend/**/*
+
+frontend-test:
+  stage: test
+  image: node:24.19.0-alpine
+  script:
+    - cd frontend
+    - npm ci
+    - npm run lint
+    - npm run build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+      changes:
+        - frontend/**/*
+
+# ============ BUILD ============
 
 .docker_build:
   image: docker:29.3.1
   services:
     - docker:29.3.1-dind
   before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
 
-build-backend-docker:
+build-backend:
   stage: build
   tags:
     - vps-deploy
   extends: .docker_build
   script:
-    - cd backend
-    - docker build -t $BACKEND_IMAGE .
-    - docker push $BACKEND_IMAGE
+    - docker build -t "$BACKEND_IMAGE" backend/
+    - docker push "$BACKEND_IMAGE"
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
       changes:
         - backend/**/*
 
-build-frontend-docker:
+build-frontend:
   stage: build
   tags:
     - vps-deploy
   extends: .docker_build
   script:
-    - cd frontend
-    - docker build -t $FRONTEND_IMAGE .
-    - docker push $FRONTEND_IMAGE
+    - docker build -t "$FRONTEND_IMAGE" frontend/
+    - docker push "$FRONTEND_IMAGE"
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
       changes:
         - frontend/**/*
 
+# ============ DEPLOY ============
+
 deploy-to-vps:
   stage: deploy
   tags:
     - vps-deploy
-  before_script:
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-    - ssh-keyscan gitlab.com >> ~/.ssh/known_hosts
   script:
-    - cd /var/www/my-project
-    - if [ ! -d ".git" ]; then git clone git@gitlab.com:${CI_PROJECT_PATH}.git .; else git pull origin master; fi
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker compose pull
-    - docker compose up --build -d --remove-orphans
+    - git config --global --add safe.directory "$DEPLOY_PATH" || true
+    - cd "$DEPLOY_PATH"
+    - git fetch origin master && git reset --hard origin/master
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+
+    - BACKEND_IMAGE=$BACKEND_IMAGE FRONTEND_IMAGE=$FRONTEND_IMAGE docker compose pull
+    - BACKEND_IMAGE=$BACKEND_IMAGE FRONTEND_IMAGE=$FRONTEND_IMAGE docker compose up -d --remove-orphans
+
   environment:
     name: production
     deployment_tier: production
@@ -65,3 +96,4 @@ deploy-to-vps:
       - stuck_or_timeout_failure
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
+      when: manual
