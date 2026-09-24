@@ -1,4 +1,5 @@
 opencode.json
+.idea/
 .playwright-cli
 .playwright-mcp
 .opencode
