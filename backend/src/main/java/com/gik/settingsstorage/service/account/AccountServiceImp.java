@@ -18,7 +18,6 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,13 +27,16 @@ public class AccountServiceImp implements AccountService {
     private final AccountRepository accountRepository;
     private final UserRepository userRepository;
     private final JwtProvider jwtProvider;
+    private final PasswordEncoder passwordEncoder;
 
     @Autowired
-    public AccountServiceImp(AccountRepository accountRepository, UserRepository userRepository, JwtProvider jwtProvider) {
+    public AccountServiceImp(AccountRepository accountRepository, UserRepository userRepository,
+                             JwtProvider jwtProvider, PasswordEncoder passwordEncoder) {
         this.accountRepository = accountRepository;
-		this.userRepository = userRepository;
-		this.jwtProvider = jwtProvider;
-	}
+        this.userRepository = userRepository;
+        this.jwtProvider = jwtProvider;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Override
     @Transactional
@@ -66,7 +68,7 @@ public class AccountServiceImp implements AccountService {
             throw new InvalidCredentialsException("Invalid login or password");
         }
 
-        if (!passwordEncoder().matches(data.getPassword(), account.getPassword())) {
+        if (!passwordEncoder.matches(data.getPassword(), account.getPassword())) {
             throw new InvalidCredentialsException("Invalid login or password");
         }
 
@@ -87,7 +89,7 @@ public class AccountServiceImp implements AccountService {
         Account account = new Account(
                 data.getEmail(),
                 data.getLogin(),
-                passwordEncoder().encode(data.getPassword()),
+                passwordEncoder.encode(data.getPassword()),
                 UserRole.USER
         );
 
@@ -111,7 +113,7 @@ public class AccountServiceImp implements AccountService {
 
         account.setEmail(data.getEmail());
         account.setLogin(data.getLogin());
-        account.setPassword(passwordEncoder().encode(data.getPassword()));
+        account.setPassword(passwordEncoder.encode(data.getPassword()));
 
         accountRepository.save(account);
     }
@@ -160,9 +162,5 @@ public class AccountServiceImp implements AccountService {
         if (currentAccount.getRole() != UserRole.ADMIN) {
             throw new AccessDeniedException(errorText.isEmpty() ? "You cannot modify data" : errorText);
         }
-    }
-
-    private PasswordEncoder passwordEncoder() {
-        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 }

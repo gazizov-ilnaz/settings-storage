@@ -15,8 +15,11 @@ import java.util.Date;
 public class JwtProvider {
     private static final long EXPIRATION_MILLIS = 30L * 24 * 60 * 60 * 1000;
 
-    @Value("${spring.com.gik.security.jwt-secret}")
-    private String jwtSecret;
+    private final SecretKey secretKey;
+
+    public JwtProvider(@Value("${spring.com.gik.security.jwt-secret}") String jwtSecret) {
+        this.secretKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecret));
+    }
 
     public String generateToken(String login) {
         Date expiration = new Date(System.currentTimeMillis() + EXPIRATION_MILLIS);
@@ -25,14 +28,14 @@ public class JwtProvider {
                 .subject(login)
                 .issuedAt(new Date())
                 .expiration(expiration)
-                .signWith(getSecretKey())
+                .signWith(secretKey)
                 .compact();
     }
 
     public boolean validateToken(String token) {
         try {
             Jwts.parser()
-                    .verifyWith(getSecretKey()) // Replaces setSigningKey()
+                    .verifyWith(secretKey) // Replaces setSigningKey()
                     .build()
                     .parseSignedClaims(token); // Replaces parseClaimsJws()
 
@@ -46,14 +49,10 @@ public class JwtProvider {
 
     public String getLoginFromToken(String token) {
         return Jwts.parser()
-                .verifyWith(getSecretKey()) // Replaces setSigningKey()
+                .verifyWith(secretKey) // Replaces setSigningKey()
                 .build()
                 .parseSignedClaims(token) // Replaces parseClaimsJws()
                 .getPayload()
                 .getSubject();
-    }
-
-    private SecretKey getSecretKey() {
-        return Keys.hmacShaKeyFor(Decoders.BASE64.decode(this.jwtSecret));
     }
 }
