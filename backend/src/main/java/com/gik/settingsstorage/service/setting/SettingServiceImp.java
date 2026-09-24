@@ -34,13 +34,13 @@ public class SettingServiceImp implements SettingService {
 	@Transactional
 	public List<Setting> getAllSettings(int applicationId) {
 		Application application = applicationService.getApplication(applicationId);
-		return settingsRepository.getSettingsByApplicationId(application.getId());
+		return settingsRepository.findAllByApplication_IdAndActiveTrue(application.getId());
 	}
 
 	@Override
 	@Transactional
 	public Setting getSetting(int id) {
-		Setting setting = settingsRepository.getSettingById(id)
+		Setting setting = settingsRepository.findByIdAndActiveTrue(id)
 				.orElseThrow(() -> new IllegalArgumentException("Setting not found"));
 
 		accountService.isModifiableForCurrentAccountOnly(
@@ -76,6 +76,7 @@ public class SettingServiceImp implements SettingService {
 	@Transactional
 	public void deleteSetting(int id) {
 		Setting setting = getSetting(id);
-		settingsRepository.delete(setting);
+		setting.setActive(false);
+		settingsRepository.save(setting);
 	}
 }
