@@ -57,10 +57,12 @@ docker-compose.yml             — весь стек одной командой
 
 ## Модель данных
 
-- `accounts` — учётные записи (`email`, `login`, `password` — хэш, `role` — `USER`/`ADMIN`). 1:1 с `users`.
+- `accounts` — учётные записи (`email`, `login`, `password` — хэш, `role` — `USER`/`ADMIN`, `active`). 1:1 с `users`.
 - `users` — профиль пользователя (`first_name`, `last_name`). PK = `account_id`. 1:N с `applications`.
-- `applications` — приложения пользователя (`name`). 1:N с `settings`.
-- `settings` — настройки приложения (`name`, `value`).
+- `applications` — приложения пользователя (`name`, `active`). 1:N с `settings`.
+- `settings` — настройки приложения (`name`, `value`, `active`).
+
+**Soft delete:** удаление аккаунтов, приложений и настроек не удаляет ряды — выставляется `active = false`. Записи исчезают из списков и недоступны по id, но сохраняются в БД (обратимо через `UPDATE ... SET active = true`).
 
 ## API (префикс `/api`)
 
@@ -68,19 +70,20 @@ docker-compose.yml             — весь стек одной командой
 |-------|------|----------|
 | POST | `/accounts/register` | Регистрация, возвращает JWT-токен |
 | POST | `/accounts/login` | Вход, возвращает JWT-токен |
-| GET | `/accounts/me` | Текущий пользователь |
 | PUT | `/accounts` | Обновление аккаунта |
-| DELETE | `/accounts/{id}` | Удаление аккаунта (только `ADMIN`) |
+| DELETE | `/accounts` | Деактивация текущего аккаунта (soft delete) |
+| GET | `/users/me` | Текущий пользователь |
 | GET | `/users` | Список пользователей |
 | GET | `/users/{id}` | Пользователь по id |
 | GET | `/users/find?name=` | Поиск по имени |
 | PUT | `/users` | Обновление профиля |
+| DELETE | `/users/{id}` | Деактивация пользователя (только `ADMIN`, soft delete) |
 | GET | `/applications` | Приложения текущего пользователя |
 | GET | `/applications/{id}` | Приложение по id |
-| POST/PUT/DELETE | `/applications` (+`/{id}`) | CRUD приложений |
+| POST/PUT/DELETE | `/applications` (+`/{id}`) | CRUD приложений (DELETE — soft delete) |
 | GET | `/settings/all/{applicationId}` | Настройки приложения |
 | GET | `/settings/{id}` | Настройка по id |
-| POST/PUT/DELETE | `/settings` (+`/{id}`) | CRUD настроек |
+| POST/PUT/DELETE | `/settings` (+`/{id}`) | CRUD настроек (DELETE — soft delete) |
 
 Все эндпоинты, кроме `register` и `login`, требуют заголовок `Authorization: Bearer <token>`.
 
