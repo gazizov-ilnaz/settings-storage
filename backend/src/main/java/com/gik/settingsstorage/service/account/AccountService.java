@@ -17,7 +17,9 @@ public interface AccountService {
 
     void updateAccount(AccountUpdateDto data);
 
-    void deleteCurrentAccount();
+    void deactivateCurrentAccount();
+
+    void deactivateAccount(int id);
 
     Account getCurrentAccount();
 

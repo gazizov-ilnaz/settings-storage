@@ -39,12 +39,6 @@ public class User {
     public User(String firstName, String lastName, Account account) {
         this.firstName = firstName;
         this.lastName = lastName;
-        this.account = new Account(
-                account.getId(),
-                account.getEmail(),
-                account.getLogin(),
-                account.getPassword(),
-                account.getRole()
-        );
+        this.account = account;
     }
 }

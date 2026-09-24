@@ -46,9 +46,15 @@ public class AccountServiceImp implements AccountService {
     @Override
     @Transactional
     public Account findByLogin(String login) {
-        return accountRepository
+        Account account = accountRepository
                 .findAccountByLoginIgnoreCase(login)
                 .orElseThrow(() -> new UsernameNotFoundException("Login not found"));
+
+        if (!account.isActive()) {
+            throw new UsernameNotFoundException("Login not found");
+        }
+
+        return account;
     }
 
     @Override
@@ -56,7 +62,7 @@ public class AccountServiceImp implements AccountService {
     public TokenDto findByLoginAndPassword(AccountLoginDto data) {
         Account account = accountRepository.findAccountByLoginIgnoreCase(data.getLogin()).orElse(null);
 
-        if (account == null) {
+        if (account == null || !account.isActive()) {
             throw new InvalidCredentialsException("Invalid login or password");
         }
 
@@ -112,12 +118,17 @@ public class AccountServiceImp implements AccountService {
 
     @Override
     @Transactional
-    public void deleteCurrentAccount() {
-        Account currentAccount = getCurrentAccount();
-        Account account = findById(currentAccount.getId());
+    public void deactivateCurrentAccount() {
+        deactivateAccount(getCurrentAccount().getId());
+    }
 
-        userRepository.delete(account.getUser());
-        accountRepository.delete(account);
+    @Override
+    @Transactional
+    public void deactivateAccount(int id) {
+        Account account = findById(id);
+
+        account.setActive(false);
+        accountRepository.save(account);
     }
 
     @Override

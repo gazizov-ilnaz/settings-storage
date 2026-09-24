@@ -38,7 +38,7 @@ public class UserServiceImp implements UserService {
     @Override
     @Transactional
     public List<UserDto> getUsers() {
-        return userRepository.findAll().stream()
+        return userRepository.findAllByAccount_Active(true).stream()
                 .map(UserDto::toDto)
                 .toList();
     }
@@ -94,8 +94,6 @@ public class UserServiceImp implements UserService {
     public void deleteUser(int id) {
         accountService.isCurrentAccountAdmin("Only ADMIN have right to delete User");
 
-        User user = getUserById(id);
-
-        userRepository.delete(user);
+        accountService.deactivateAccount(id);
     }
 }

@@ -39,8 +39,8 @@ public class AccountsController {
     }
 
     @DeleteMapping
-    public ResponseEntity<Void> deleteCurrentAccount() {
-        accountService.deleteCurrentAccount();
+    public ResponseEntity<Void> deactivateCurrentAccount() {
+        accountService.deactivateCurrentAccount();
         return ResponseEntity.noContent().build();
     }
 }

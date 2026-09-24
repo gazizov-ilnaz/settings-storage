@@ -37,6 +37,9 @@ public class Account implements UserDetails {
     @Column(name = "role", nullable = false)
     private UserRole role;
 
+    @Column(name = "active", nullable = false)
+    private boolean active = true;
+
     @JsonManagedReference
     @OneToOne(mappedBy = "account")
     private User user;
@@ -87,7 +90,7 @@ public class Account implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return UserDetails.super.isEnabled();
+        return this.active;
     }
 
 }
