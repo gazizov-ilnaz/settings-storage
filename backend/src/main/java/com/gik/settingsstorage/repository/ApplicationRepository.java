@@ -9,7 +9,7 @@ import java.util.Optional;
 
 @Repository
 public interface ApplicationRepository extends JpaRepository<Application, Integer> {
-    Optional<Application> getApplicationById(int id);
+    Optional<Application> findByIdAndActiveTrue(int id);
 
-    List<Application> findAllByUser_Id(int userId);
+    List<Application> findAllByUser_IdAndActiveTrue(int userId);
 }

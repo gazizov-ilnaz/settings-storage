@@ -21,7 +21,7 @@ public class Setting {
     private String value;
 
     @ManyToOne
-    @JoinColumn(name = "application_id")
+    @JoinColumn(name = "application_id", nullable = false)
     @JsonBackReference // Breaks the loop
     private Application application;
 

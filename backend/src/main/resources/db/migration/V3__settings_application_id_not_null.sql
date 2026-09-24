@@ -1,0 +1,1 @@
+ALTER TABLE settings ALTER COLUMN application_id SET NOT NULL;

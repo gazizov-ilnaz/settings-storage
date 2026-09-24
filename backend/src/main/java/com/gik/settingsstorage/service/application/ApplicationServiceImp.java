@@ -26,7 +26,7 @@ public class ApplicationServiceImp implements ApplicationService {
     @Override
     @Transactional
     public Application getApplication(int id) {
-        Application application = applicationRepository.getApplicationById(id)
+        Application application = applicationRepository.findByIdAndActiveTrue(id)
                 .orElseThrow(() -> new IllegalArgumentException("Application not found"));
 
         accountService.isModifiableForCurrentAccountOnly(
@@ -41,7 +41,7 @@ public class ApplicationServiceImp implements ApplicationService {
     @Transactional
     public List<Application> getApplications() {
         Account currentAccount = accountService.getCurrentAccount();
-        return applicationRepository.findAllByUser_Id(currentAccount.getId());
+        return applicationRepository.findAllByUser_IdAndActiveTrue(currentAccount.getId());
     }
 
     @Override
@@ -67,7 +67,8 @@ public class ApplicationServiceImp implements ApplicationService {
     @Override
     @Transactional
     public void deleteApplication(int id) {
-		Application application = getApplication(id);
-        applicationRepository.delete(application);
+        Application application = getApplication(id);
+        application.setActive(false);
+        applicationRepository.save(application);
     }
 }

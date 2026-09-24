@@ -1,6 +1,7 @@
 package com.gik.settingsstorage.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -19,6 +20,10 @@ public class Application {
 
     @Column(name = "name", nullable = false)
     private String name;
+
+    @Column(name = "active", nullable = false)
+    @JsonIgnore
+    private boolean active = true;
 
     @ManyToOne
     @JoinColumn(name = "account_id", nullable = false)
