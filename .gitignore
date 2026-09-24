@@ -1,5 +1,6 @@
 opencode.json
 .idea/
+*.iml
 .playwright-cli
 .playwright-mcp
 .opencode
