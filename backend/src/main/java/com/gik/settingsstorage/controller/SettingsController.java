@@ -22,7 +22,7 @@ public class SettingsController {
     }
 
     @GetMapping("/all/{applicationId}")
-    public ResponseEntity<List<Setting>> getAllSettingsBuApplicationId(@PathVariable int applicationId) {
+    public ResponseEntity<List<Setting>> getAllSettingsByApplicationId(@PathVariable int applicationId) {
         List<Setting> settings = settingServiceInterface.getAllSettings(applicationId);
         return ResponseEntity.ok(settings);
     }

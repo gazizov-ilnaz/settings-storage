@@ -2,6 +2,8 @@ package com.gik.settingsstorage.config;
 
 import com.gik.settingsstorage.enums.UserRole;
 import com.gik.settingsstorage.security.JwtFilter;
+import com.gik.settingsstorage.security.JwtProvider;
+import com.gik.settingsstorage.service.account.AccountService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,11 +26,13 @@ import java.util.List;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    private final JwtFilter jwtFilter;
+    private final JwtProvider jwtProvider;
+    private final AccountService accountService;
 
     @Autowired
-    public SecurityConfig(JwtFilter jwtFilter) {
-        this.jwtFilter = jwtFilter;
+    public SecurityConfig(JwtProvider jwtProvider, AccountService accountService) {
+        this.jwtProvider = jwtProvider;
+        this.accountService = accountService;
     }
 
     @Bean
@@ -73,7 +77,7 @@ public class SecurityConfig {
                 .httpBasic(httpBasic -> httpBasic
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
                 )
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new JwtFilter(jwtProvider, accountService), UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 }

@@ -39,7 +39,7 @@ public class ApplicationsController {
     }
 
     @PostMapping()
-    public ResponseEntity<String> saveApplication(@Valid @RequestBody ApplicationSaveDto data) {
+    public ResponseEntity<Void> saveApplication(@Valid @RequestBody ApplicationSaveDto data) {
         log.info("save application");
         applicationService.saveApplication(data);
         return ResponseEntity.noContent().build();
