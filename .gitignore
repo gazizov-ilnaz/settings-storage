@@ -12,3 +12,6 @@ opencode.json
 AGENTS.md
 thoughts
 skills-lock.json
+desktop/target/
+desktop/.m2repo/
+desktop/installer/
