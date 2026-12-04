@@ -17,7 +17,7 @@ backend-test:
   script:
     - cd backend
     - chmod +x ./mvnw
-    - ./mvnw -q verify
+    - ./mvnw verify
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
 
@@ -27,7 +27,7 @@ frontend-test:
   script:
     - cd frontend
     - npm ci
-#    - npm run lint
+    - npm run test:run
     - npm run build
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
