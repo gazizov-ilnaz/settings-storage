@@ -6,27 +6,30 @@ import tseslint from 'typescript-eslint'
 import {defineConfig, globalIgnores} from 'eslint/config'
 
 export default defineConfig([
-    globalIgnores(['dist', 'src-tauri']),
-    {
-        files: ['**/*.{ts,tsx}'],
-        extends: [
-            js.configs.recommended,
-            tseslint.configs.recommended,
-            reactHooks.configs.flat.recommended,
-            reactRefresh.configs.vite,
-        ],
-        languageOptions: {
-            globals: globals.browser,
-        },
-        rules: {
-            "no-unused-vars": ["warn", {
-                "vars": "all",
-                "args": "after-used",
-                "caughtErrors": "all",
-                "ignoreRestSiblings": false,
-                "ignoreUsingDeclarations": false,
-                "reportUsedIgnorePattern": false
-            }]
-        },
-    },
+	globalIgnores(['dist', 'src-tauri', 'coverage']),
+	{
+		files: ['**/*.{ts,tsx}'],
+		extends: [
+			js.configs.recommended,
+			tseslint.configs.recommended,
+			reactHooks.configs.flat.recommended,
+			reactRefresh.configs.vite,
+		],
+		languageOptions: {
+			globals: globals.browser,
+		},
+		rules: {
+			"no-unused-vars": ["warn", {
+				"vars": "all",
+				"args": "after-used",
+				"caughtErrors": "all",
+				"ignoreRestSiblings": false,
+				"ignoreUsingDeclarations": false,
+				"reportUsedIgnorePattern": false,
+			}],
+			'react-refresh/only-export-components': ['warn', {
+				"allowConstantExport": true
+			}],
+		},
+	},
 ])
