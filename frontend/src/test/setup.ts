@@ -6,8 +6,9 @@ beforeEach(() => {
 	localStorage.clear()
 })
 
-afterEach(() => {
+afterEach(async () => {
 	cleanup()
+	await new Promise((resolve) => setTimeout(resolve, 10))
 })
 
 // Chakra UI / next-themes rely on browser APIs that jsdom does not implement.
