@@ -13,26 +13,19 @@ variables:
 
 backend-test:
   stage: test
-  image: eclipse-temurin:17-jdk-alpine
   tags:
     - vps-deploy
   script:
-    - cd backend
-    - chmod +x ./mvnw
-    - ./mvnw verify
+    - docker run --rm -v "$CI_PROJECT_DIR/backend:/src:ro" -v "settings-storage-m2:/root/.m2" -w /app eclipse-temurin:17-jdk-alpine sh -c "cp -r /src/. /app && chmod +x ./mvnw && ./mvnw verify"
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
 
 frontend-test:
   stage: test
-  image: node:24.19.0-alpine
   tags:
     - vps-deploy
   script:
-    - cd frontend
-    - npm ci
-    - npm run test:run
-    - npm run build
+    - docker run --rm -v "$CI_PROJECT_DIR/frontend:/src:ro" -v "settings-storage-npm:/root/.npm" -w /app node:24.19.0-alpine sh -c "cp -r /src/. /app && npm ci && npm run test:run && npm run build"
   rules:
     - if: $CI_COMMIT_BRANCH == "master"
 
