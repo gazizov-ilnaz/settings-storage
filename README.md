@@ -38,7 +38,7 @@
 
 ### Требования
 
-- **JDK 17+** — backend и desktop (`java -version`).
+- **JDK 17+** — backend (`java -version`).
 - **Node.js `^20.19.0 || >=22.12.0`** и npm — frontend (Vite 8).
 - **Docker Desktop** — PostgreSQL 17 из `docker-compose.yml` (host-порт `5430`).
 - Windows: Maven wrapper `backend\mvnw.cmd`; Linux/macOS: `backend/mvnw`.
@@ -145,20 +145,31 @@ Frontend: `http://localhost:3000`; запросы `/api` проксируютс�
 backend/                       — Spring Boot приложение
   src/main/java/com/gik/settingsstorage/
     controller/                — REST-контроллеры (accounts, users, applications, settings)
+      dto/                     — DTO запросов/ответов с валидацией
     service/<domain>/          — сервисы (интерфейс + имплементация *Imp)
     repository/                — Spring Data JPA репозитории
     entity/                    — сущности (Account, User, Application, Setting)
+    enums/                     — UserRole (USER/ADMIN)
+    exception/                 — исключения и обработчик ошибок
     security/                  — JWT провайдер и фильтр
+    config/                    — SecurityConfig, PasswordEncoder
     aspect/                    — AOP-логирование
-  src/main/resources/db/migration/  — миграции Flyway
-  src/main/resources/application.properties — конфигурация
+  src/main/resources/db/migration/           — миграции Flyway (V1–V5)
+  src/main/resources/application.properties  — конфигурация
+  src/test/
+    java/com/gik/settingsstorage/            — unit-, controller-, repository- и integration-тесты
+    resources/application-test.properties    — H2-конфигурация тестов
 
 frontend/                      — React приложение (Vite)
   src/pages/                   — ApplicationsPage, AdministrationPage
   src/components/              — таблицы, диалоги, меню, формы
   src/stores/                  — MobX-сторы (user, applications, settings, administration)
   src/requests/                — обёртки над fetch
+  src/hooks/                   — useZoomShortcuts
+  src/chakraUI/                — Provider, ColorMode, Toaster, Tooltip
   src/types/                   — TypeScript-типы
+  src/test/                    — setup, fixtures, renderWithStore
+  src/**/*.test.{ts,tsx}       — тесты рядом с компонентами (Vitest + Testing Library)
 
 docker-compose.yml             — весь стек одной командой
 .gitlab-ci.yml                 — CI/CD
