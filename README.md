@@ -20,6 +20,7 @@
 - Spring Data JPA / Hibernate 7.3
 - Flyway (миграции БД), PostgreSQL
 - Lombok
+- JUnit + Mockito + AssertJ + H2
 
 **Frontend** (`frontend/`)
 - React 19
@@ -27,6 +28,7 @@
 - Vite 8
 - Chakra UI v3
 - MobX
+- Vitest + Testing Library
 
 **Инфраструктура**
 - Docker Compose (backend + frontend + PostgreSQL)
@@ -218,8 +220,8 @@ cd frontend
 npm ci
 npm run test:run        # 129 тестов
 npm run test:coverage   # покрытие requests/stores/hooks
-npm run build           # → dist/
-npm run lint            # baseline: 5 errors / 7 warnings
+npm run lint    
+npm run build           
 ```
 
 ### Docker
