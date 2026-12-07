@@ -14,6 +14,8 @@ variables:
 backend-test:
   stage: test
   image: eclipse-temurin:17-jdk-alpine
+  tags:
+    - vps-deploy
   script:
     - cd backend
     - chmod +x ./mvnw
@@ -24,6 +26,8 @@ backend-test:
 frontend-test:
   stage: test
   image: node:24.19.0-alpine
+  tags:
+    - vps-deploy
   script:
     - cd frontend
     - npm ci
